@@ -49,3 +49,9 @@ next-env.d.ts
 /docs/social/corpus/raw/
 /.research-browser/
 __pycache__/
+
+# Rebrand references (third-party images, mood only) — README.md is committed, the images are not
+docs/refs/rebranding/*
+!docs/refs/rebranding/README.md
+# Personal-use font demos for the type lab (TASK-rebrand-illuminated.md) — never committed or deployed
+fonts-trial/
