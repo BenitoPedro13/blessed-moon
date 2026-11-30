@@ -6,6 +6,7 @@ import { subscribeFrame } from "@/components/frame-loop";
 import { useI18n } from "@/components/locale-provider";
 import { PHASE_STATIONS } from "@/components/ornament/phase-rule";
 import { trackHomeSection, type HomeSection } from "@/lib/analytics";
+import { MOON_DEFAULT, MOON_HERO, setMoonLit } from "@/lib/sky/moon-phase";
 import { usePageReducedMotion } from "@/lib/use-page-reduced-motion";
 
 import { PhaseDial } from "./phase-dial";
@@ -29,6 +30,12 @@ const ANCHOR_AT = 0.32;
 /** The ASCII tracker samples the page this far down the viewport (see
  * scroll-morph-stage.tsx), so keyframe markers sit that much lower. */
 const ANCHOR_DVH = 35;
+
+/** The sky moon's phase for a station: the Overture (before the stage) is a
+ * thin crescent, chapter k is station k + 1 (TASK-moon-bake-off.md). */
+function moonFor(station: number) {
+  return station === 0 ? MOON_HERO : PHASE_STATIONS[station];
+}
 
 const LAYER = "px-7 pt-[calc(var(--nav-h)+3.25rem)] pb-14 sm:px-16 sm:pb-16";
 const PANE = "pointer-events-none absolute inset-x-3 top-[calc(var(--nav-h)+1rem)] bottom-3 bg-[radial-gradient(ellipse_62%_66%_at_50%_54%,rgba(11,16,36,0.9),rgba(11,16,36,0.8)_60%,rgba(11,16,36,0.42))] sm:inset-x-6 sm:bottom-6";
@@ -66,6 +73,13 @@ export function HomeStage({ chapters, perChapter = 1 }: { chapters: StageChapter
   const innerRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLElement | null)[]>([]);
   const progressRef = useRef(0);
+  const stationRef = useRef(-1);
+
+  // the sky moon waxes with the stage; off the homepage it is full again
+  useEffect(() => {
+    setMoonLit(MOON_HERO);
+    return () => setMoonLit(MOON_DEFAULT);
+  }, []);
 
   // Does the tallest chapter fit one viewport? Each layer is measured with the
   // same padding in both modes, so the answer can flip back when the window grows.
@@ -98,6 +112,12 @@ export function HomeStage({ chapters, perChapter = 1 }: { chapters: StageChapter
         const p = progressRef.current;
         inner.style.setProperty("--stage-progress", p.toFixed(4));
         const next = Math.min(n - 1, Math.floor(p * n));
+        // the moon steps at a boundary, like the crest carriage: not per frame
+        const station = p <= 0 ? 0 : next + 1;
+        if (station !== stationRef.current) {
+          stationRef.current = station;
+          setMoonLit(moonFor(station));
+        }
         if (next !== activeRef.current) {
           activeRef.current = next;
           setActive(next);
@@ -130,6 +150,9 @@ export function HomeStage({ chapters, perChapter = 1 }: { chapters: StageChapter
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const i = layerRefs.current.indexOf(entry.target as HTMLElement);
+        // stacked chapters: the one crossing the middle of the screen sets the moon
+        if (entry.isIntersecting) setMoonLit(moonFor(i + 1));
+        else if (i === 0 && entry.boundingClientRect.top > 0) setMoonLit(MOON_HERO);
         const key = chapters[i]?.analytics;
         if (!entry.isIntersecting || !key || reported.current.has(i)) continue;
         reported.current.add(i);

@@ -97,7 +97,10 @@ sandbox for design work in progress before it reaches a live page. See
 Complete for the design-handoff scope: `/`, `/work`, `/about`, and `/contact` are implemented,
 responsive, statically generated, and included in the sitemap. The homepage includes the nav,
 the hero, then one pinned stage with six chapters (Manifesto, The Work, What I make, Process,
-Engagements, Commission), and the footer. Work presents 25 case studies, including Desmolde, Mario Carvalho, MOS Rio 2027, Lunares, Transit Pulse, Plexus,
+Engagements, Commission), and the footer. The whole site stands on a living painted sky
+(`SkyGround` + a WebGL2 `SkyCanvas`: the cloud paint flows into its swirls, light crosses the
+gold leaf, and the painted moon waxes with the homepage's chapters), with the CSS painting as
+its first paint and fallback (`docs/tasks/TASK-living-sky.md`, `TASK-moon-bake-off.md`). Work presents 25 case studies, including Desmolde, Mario Carvalho, MOS Rio 2027, Lunares, Transit Pulse, Plexus,
 Reelcast, Insta2Figma, Network Monitor, Benibot and Video Converter alongside Markado,
 Bee Dash, Sua Mesa Fit, Prumo, ART'hur, Flora, Trísion, Oishi, F&A Móveis, UniMeet,
 Outubro Idiomas, Renewable Pulse, Dove Lesson Studio and Apuração 2026. Each uses
@@ -157,6 +160,10 @@ Third-party assets used on the homepage, all confirmed free-to-use:
 - **Moon 3D model** — rebuilt from a real NASA lunar surface texture combined with a model
   sourced via [poly.pizza](https://poly.pizza) ("Poly by Google", CC-BY). See
   `docs/tasks/TASK-ascii-canvas-layer.md` for the asset pipeline.
+- **Painted sky and moon** (`public/art/sky/`) — AI-generated (Magnific, Nano Banana 2.1, text
+  prompts only), upscaled with Magnific; cut into GPU textures by
+  `scripts/assets/sky-textures.mjs` / `moon-texture.mjs`. Provenance and credits in
+  `docs/tasks/TASK-illustration-pipeline.md`.
 - **UI sounds** (`public/sounds/hover.ogg`, `click.ogg`, `toggle.ogg`) — [Kenney.nl](https://kenney.nl)
   "UI Audio" / "Interface Sounds" packs, CC0.
 - **Ambient loop** (`public/sounds/ambient.mp3`) — "Scifi City - Ambient Loop" by TinyWorlds,

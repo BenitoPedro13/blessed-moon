@@ -48,9 +48,15 @@ There is no figurative illustration anywhere on the site.
 
 | Piece | Tool / model | Date | Status |
 |---|---|---|---|
-| Painted night sky (`public/art/sky-night.{avif,webp}`) | Magnific · Nano Banana 2.1 · text only | 30 Nov 2026 | in branch, awaiting Benito |
+| Painted night sky (was `public/art/sky-night.*`; now cut into `public/art/sky/*` by `scripts/assets/sky-textures.mjs`, TASK-living-sky.md) | Magnific · Nano Banana 2.1 · text only; upscaled 2× with Magnific ultra (270 credits) to a 5504 px master | 30 Nov 2026 | in branch, awaiting Benito |
 | Gold-leaf texture (`public/art/gold-leaf.webp`): `Cartouche` metal | Magnific · Nano Banana 2.1 · text only | 30 Nov 2026 | in branch, awaiting Benito |
 | Sun-and-moon medallion (`public/art/medallion-sun-moon.webp`) | Magnific · Nano Banana 2.1 · text only. Black keyed to alpha with `sharp` (no vectorizing, which would lose the hatching) | 30 Nov 2026 | in branch, awaiting Benito |
 | One hand, two tools (`public/art/emblem-one-hand.webp`): Manifesto | Magnific · Nano Banana 2.1 2k · text only, black keyed to alpha with `sharp` · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |
 | Four commission emblems (`public/art/emblem-{sun-eye,crescent-quill,comet-stage,orrery-gears}.webp`): What I make | Magnific · Nano Banana 2.1 2k · text only, one 2×2 sheet cropped into quadrants, keyed · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |
 | Commission ring (`public/art/commission-ring.webp`): Commission | Magnific · Nano Banana 2.1 2k · text only, keyed · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |
+| Painted moon (`public/art/sky/moon*.webp`, cut by `scripts/assets/moon-texture.mjs`): the sky moon, TASK-moon-bake-off.md | Magnific · Nano Banana 2.1 2k · text only, 2 candidates · 130 credits; chosen: gold crater rims | 30 Nov 2026 | in branch, awaiting Benito |
+| 2× upscales of the four engraving sheets (hand, ring, medallion, emblem sheet) for vectorizing, TASK-vector-engravings.md | Magnific ultra upscale · 4 × 270 = 1,080 credits | 30 Nov 2026 | masters kept outside the repo |
+
+Credits this round (30 Nov 2026): upscales 5 × 270 = 1,350; moons 2 × 65 = 130; total 1,480.
+Masters (not in the repo, re-downloadable from Magnific): sky `jUmSbe7LD0`, emblem sheet
+`cpJD2sg0eP`, hand `Cq0HIzSEEy`, ring `Xm3tT9cBfo`, medallion `SyCOr11Ub8`, moon `rgIlHorxtc`.

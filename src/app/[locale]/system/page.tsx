@@ -42,6 +42,7 @@ import { SoundToggle } from "@/components/sound-toggle";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { FrameLoopReadout } from "./frame-loop-readout";
 import { MoonPathReadout } from "./moon-path-readout";
+import { SkyPathReadout } from "./sky-path-readout";
 import { IlluminatedStyleTile } from "@/components/system/illuminated-style-tile";
 import { DisplayTypeLab } from "@/components/system/display-type-lab";
 import { FontTrialLab } from "@/components/system/font-trial-lab";
@@ -549,9 +550,12 @@ export default function SystemPage() {
           Signature effects
         </h2>
         <p className="max-w-prose text-[13px] leading-[1.6] text-muted-foreground">
-          The two canvas layers the whole site is built around: the ASCII-rendered moon
-          (site-wide background) and the particle-reconstructed moon (closing CTA moment).
+          The ground the site stands on is now the painted sky (SkyGround + SkyCanvas,
+          TASK-living-sky.md) with the painted moon in it (TASK-moon-bake-off.md). The
+          ASCII-rendered moon below is being retired from the layout and the particle
+          moon is no longer on a live page; both stay as components.
         </p>
+        <SkyPathReadout />
         <MoonPathReadout />
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">

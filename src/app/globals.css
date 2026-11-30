@@ -430,7 +430,14 @@
   }
 
   /* 1: the night pane, the rules running out from the crest and the foot, the latches */
-  .stage-pane { opacity: clamp(0, var(--a, 4), 1); transition: opacity var(--tick) linear; }
+  .stage-pane {
+    --pane-x: 0.75rem; /* inset-x-3 / sm:inset-x-6 in home-stage.tsx */
+    opacity: clamp(0, var(--a, 4), 1);
+    transition: opacity var(--tick) linear;
+    /* a window in the night for the sky moon (no text ever sits there) */
+    mask-image: radial-gradient(circle at calc(var(--moon-x) - var(--pane-x)) calc(var(--moon-y) - var(--nav-h) - 1rem), transparent calc(var(--moon-r) * 1.08), black calc(var(--moon-r) * 1.9));
+  }
+  @media (width >= 40rem) { .stage-pane { --pane-x: 1.5rem; } }
   .frame-rule-x, .frame-rule-y { transition: transform var(--tick) var(--ease-machine); }
   .frame-rule-x { transform: scaleX(clamp(0, var(--a, 4), 1)); }
   .frame-rule-y { transform: scaleY(clamp(0, var(--a, 4), 1)); transition-delay: 70ms; }
@@ -570,6 +577,43 @@
   .ledger-row:hover .ledger-leader,
   .ledger-row:focus-within .ledger-leader { border-color: color-mix(in oklch, var(--primary) 85%, transparent); }
 
+  /* The living sky (TASK-living-sky.md, sky-ground.tsx). The CSS painting and
+     the still moon are the first paint and the fallback; SkyCanvas fades in
+     over them once it has drawn, and they are then retired (visibility, so
+     they stop costing a composited layer). */
+  /* the moon: the one place its size and place are defined (SkyCanvas
+     measures .sky-moon-box; the stage pane opens a window around it) */
+  :root {
+    --moon-r: clamp(1.75rem, min(9.5vh, 7vw), 6.5rem);
+    --moon-x: 83vw;
+    --moon-y: max(calc(var(--nav-h) + var(--moon-r) + 1.5rem), 24vh);
+  }
+  .sky-painting {
+    background: image-set(url("/art/sky/sky.avif") type("image/avif"), url("/art/sky/sky.webp") type("image/webp")) center bottom / cover no-repeat;
+  }
+  .sky-moon-box {
+    position: absolute;
+    left: calc(var(--moon-x) - var(--moon-r));
+    top: calc(var(--moon-y) - var(--moon-r));
+    width: calc(var(--moon-r) * 2);
+    height: calc(var(--moon-r) * 2);
+  }
+  /* the star field is a page layer above the ground: it must not shine through the disc */
+  [data-slot="stars-background"] {
+    mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), transparent calc(var(--moon-r) * 1.02), black calc(var(--moon-r) * 1.1));
+  }
+  .sky-canvas { opacity: 0; transition: opacity 0.7s linear; }
+  .sky-painting, .sky-moon-still { transition: visibility 0s linear 0.7s; }
+  [data-sky="gl"] .sky-canvas { opacity: 1; }
+  [data-sky="gl"] .sky-painting, [data-sky="gl"] .sky-moon-still { visibility: hidden; }
+  .sky-grain {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, rgba(11, 16, 36, 0.35), rgba(11, 16, 36, 0) 40%);
+    background-size: 180px 180px, auto;
+    background-repeat: repeat, no-repeat;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .chapter-dial, .chapter-dial-gear, .stage-pane, .frame-rule-x, .frame-rule-y, .frame-latch, .frame-twinkle,
     .rack-carriage, .train-gear, .train-pinion, .process-lit, .process-wheel, .tarot-fan, .tarot-tilt, .arch-panel,
@@ -585,10 +629,12 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Navy is never flat (refs rule 4): a still nebula wash and paper grain on
-     their own fixed layer. Not background-attachment: fixed on body, which
-     made Chromium repaint the whole ground every scroll frame (60 → 50.9fps
-     median under 4x throttle); a fixed element is composited once. */
+  /* Navy is never flat (refs rule 4). The painted sky itself is SkyGround
+     (sky-ground.tsx, TASK-living-sky.md), a fixed layer with the grain on
+     top; this pseudo-element only keeps the CSS washes under it, the
+     fallback while the painting loads. Not background-attachment: fixed on
+     body, which made Chromium repaint the whole ground every scroll frame
+     (60 → 50.9fps median under 4x throttle); a fixed element is composited once. */
   body::before {
     content: "";
     position: fixed;
@@ -596,16 +642,8 @@
     z-index: -20;
     pointer-events: none;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(180deg, rgba(11, 16, 36, 0.35), rgba(11, 16, 36, 0) 40%),
-      image-set(url("/art/sky-night.avif") type("image/avif"), url("/art/sky-night.webp") type("image/webp")),
       radial-gradient(55% 45% at 88% 8%, rgba(91, 63, 168, 0.22), transparent 70%),
       radial-gradient(60% 50% at 6% 96%, rgba(17, 34, 80, 0.9), transparent 70%);
-    /* the painting is a backdrop: it covers and anchors to its clouds (the
-       foot). The CSS washes under it are the fallback while it loads. */
-    background-size: 180px 180px, auto, cover, auto, auto;
-    background-position: 0 0, 0 0, center bottom, 0 0, 0 0;
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   }
   html {
     @apply font-sans;

@@ -5,6 +5,7 @@ import { AsciiCanvas } from "@/components/ascii-canvas";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import { BootSequence } from "@/components/boot-sequence";
 import { LenisProvider } from "@/components/lenis-provider";
+import { SkyGround } from "@/components/sky-ground";
 import { SoundProvider } from "@/components/sound-provider";
 import { SITE_URL } from "@/lib/site-config";
 import { LocaleProvider } from "@/components/locale-provider";
@@ -164,6 +165,7 @@ export default async function RootLayout({ children, params }: { children: React
           )}
         <LocaleProvider locale={locale}>
         <LenisProvider>
+          <SkyGround />
           <StarsBackground
             className="fixed inset-0 -z-10 bg-transparent bg-none"
             starColor="#f3dfa2"
