@@ -8,3 +8,5 @@ export { Cartouche } from "./cartouche";
 export { FrontispieceFrame } from "./frontispiece-frame";
 export { PhaseRing } from "./phase-ring";
 export { IlluminatedInitial } from "./illuminated-initial";
+export { ArchPanel } from "./arch-panel";
+export { PhaseRule, PHASE_STATIONS, litPath } from "./phase-rule";

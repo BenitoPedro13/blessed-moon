@@ -382,6 +382,86 @@
   }
 }
 
+/* ── Chapter plates: an iris that ratchets (TASK-illuminated-homepage-chapters.md) ──
+   Everything here is keyed off the --stage-progress the ScrollStage already
+   writes: no rAF, no JS per frame. The aperture --o (0 shut … 1 open) is
+   quantized into ticks, so each property changes only when the progress
+   crosses a tooth, and its transition plays once per tick on --ease-machine. */
+@layer components {
+  .chapter-anchor { top: calc(0.3 * (var(--h) * var(--stage-pace, 1) - 1) * 100dvh + 5rem); }
+  [data-chapter]:has([data-scroll-stage="flow"]) .chapter-anchor { top: 0; }
+
+  /* base = open: no iris until armed, never in flow mode */
+  .chapter-dial,
+  .chapter-rim { display: none; }
+
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-stage {
+    /* open in 4 ticks over the first 20% of the pin, close in 4 over the last 14% */
+    --o-in: min(1, round(down, var(--stage-progress, 0) * 20, 1) / 4);
+    --o-out: min(1, round(up, (1 - var(--stage-progress, 0)) * 28, 1) / 4);
+    --o: min(var(--o-in), var(--o-out));
+  }
+  [data-iris="armed"][data-close="false"] [data-scroll-stage="pinned"] .chapter-stage { --o: var(--o-in); }
+  /* a keyboard user never focuses a clipped link (WCAG 2.4.11) */
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-stage:focus-within { --o: 1; }
+
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-stage {
+    /* radius in px, unitless so the rim can scale by it: a pinhole first,
+       then a sweep past the corners on the last tick */
+    --r: calc(var(--o) * var(--o) * 2400);
+  }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-iris {
+    clip-path: circle(calc(var(--r) * 1px) at 50% 50%);
+    transition: clip-path var(--tick) var(--ease-machine);
+  }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-rim {
+    display: block;
+    transform: scale(calc(var(--r) / 100));
+    opacity: clamp(0, (1 - var(--o)) * 4, 1);
+    transition: transform var(--tick) var(--ease-machine), opacity var(--tick) linear;
+  }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .chapter-dial {
+    display: flex;
+    opacity: clamp(0, 1 - var(--o) * 3, 1);
+    transform: scale(calc(1 - var(--o) * 0.3));
+    transition: opacity var(--tick) linear, transform var(--tick) var(--ease-machine);
+  }
+  /* the gear turns one tooth (7.5deg) per tick of the iris */
+  .chapter-dial-gear {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(calc(var(--o, 0) * 4 * 7.5deg));
+    transition: transform var(--tick) var(--ease-escapement);
+  }
+  /* Process: the four moons light one per tick once the iris is open (base: all lit) */
+  .process-wheel { transform-box: fill-box; transform-origin: center; }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .process-step {
+    --s: round(down, (var(--stage-progress, 0) - 0.1) / 0.13, 1);
+    --on: clamp(0, var(--s) - var(--k), 1);
+  }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .process-lit {
+    opacity: calc(0.16 + var(--on) * 0.84);
+    transition: opacity var(--tick) var(--ease-machine);
+  }
+  [data-iris="armed"] [data-scroll-stage="pinned"] .process-wheel {
+    transform: rotate(calc(var(--on) * 11.25deg));
+    transition: transform var(--tick) var(--ease-escapement);
+  }
+
+  /* Tarot plates: drawn from the rack. Fast travel, hard stop. */
+  .tarot-link > div { transition: transform 0.5s var(--ease-machine), filter 0.3s; }
+  .tarot-art { transition: transform 0.9s var(--ease-machine); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tarot-link:hover > div,
+    .tarot-link:focus-visible > div { transform: translateY(-8px); filter: drop-shadow(0 0 18px rgba(217, 181, 106, 0.18)); }
+    .tarot-link:hover .tarot-art { transform: scale(1.04); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-iris, .chapter-rim, .chapter-dial, .chapter-dial-gear, .process-lit, .process-wheel { transition: none !important; }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

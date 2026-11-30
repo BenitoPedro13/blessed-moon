@@ -51,3 +51,6 @@ There is no figurative illustration anywhere on the site.
 | Painted night sky (`public/art/sky-night.{avif,webp}`) | Magnific · Nano Banana 2.1 · text only | 30 Nov 2026 | in branch, awaiting Benito |
 | Gold-leaf texture (`public/art/gold-leaf.webp`): `Cartouche` metal | Magnific · Nano Banana 2.1 · text only | 30 Nov 2026 | in branch, awaiting Benito |
 | Sun-and-moon medallion (`public/art/medallion-sun-moon.webp`) | Magnific · Nano Banana 2.1 · text only. Black keyed to alpha with `sharp` (no vectorizing, which would lose the hatching) | 30 Nov 2026 | in branch, awaiting Benito |
+| One hand, two tools (`public/art/emblem-one-hand.webp`): Manifesto | Magnific · Nano Banana 2.1 2k · text only, black keyed to alpha with `sharp` · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |
+| Four commission emblems (`public/art/emblem-{sun-eye,crescent-quill,comet-stage,orrery-gears}.webp`): What I make | Magnific · Nano Banana 2.1 2k · text only, one 2×2 sheet cropped into quadrants, keyed · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |
+| Commission ring (`public/art/commission-ring.webp`): Commission | Magnific · Nano Banana 2.1 2k · text only, keyed · 65 credits | 30 Nov 2026 | in branch, awaiting Benito |

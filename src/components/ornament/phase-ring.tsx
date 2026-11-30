@@ -11,7 +11,7 @@ function litPath(lit: number, r: number) {
 /** 48 trapezoid teeth between the root circle (r 92.5) and the tips (r 99):
  * one path, built once. Tooth pitch is 7.5°, which is what lets the idle tick
  * loop seamlessly (globals.css `.orrery-idle`). */
-const GEAR = (() => {
+export const GEAR = (() => {
   const teeth = 48, root = 92.5, tip = 99, pitch = (Math.PI * 2) / teeth;
   const pt = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
   let d = "";
