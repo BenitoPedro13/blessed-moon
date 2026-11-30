@@ -192,3 +192,72 @@ until the nav copy (`Work · What I make · About · Commission`) is approved.
 - [ ] Remaining from the DPR 2 review: the "e-commerce" break in Make's 4th column, Lunares photo narrower than its arch, the Engineering arch's moon reads weak beside the sunburst
 - [ ] Mobile (390×844), reduced-motion/no-JS pass, PT strings in `pt.json`, `/system` panel, CLAUDE.md/README updates, `pnpm build`
 - Deferred to pre-merge (Benito): profile, long scroll check
+
+## Second pass (Benito's review, 30 Nov 2026), planned, not built
+
+Benito: *"I don't feel the movement as part of a mechanism … people need to read in the right
+order … the manifesto is a wall of text, I didn't understand what I do or how it's different …
+I read 'The art' before 'Two disciplines, one hand' … we need new photos … all the cards are
+identical … the site isn't interactive, I don't feel any movement except scroll … a great idea
+executed weakly."*
+
+### Diagnosis
+
+1. **The iris is a mask, not a machine.** Nothing visible *causes* it: a circle grows, but no
+   part turns to make it grow, and the dial's gear vanishes on the first tick. A mechanism reads
+   as one when you see cause → effect (a gear turns, a rack advances, a latch locks).
+2. **Nothing lives at rest.** Only the hero's orrery idles. Machines tick; the chapters are
+   still pictures once open.
+3. **No interaction.** Hover changes nothing of substance; cards, arches, moons and the ledger
+   don't respond to the pointer.
+4. **Reading order fights the layout.** The Manifesto's grid puts "The art" (left column) before
+   the thesis (centre), and the paragraph is five dense lines that never says plainly what is
+   offered or why it differs.
+5. **Repetition.** Four identical cards; screenshots cropped to "S.MOL" and "RIO" fragments
+   because landscape captures are forced into portrait arches.
+6. **The boxed initial before a one-line heading** reads as "W | orlds".
+
+### Plan
+
+- **Replace the clip iris with an assembly sequence**, still CSS off the quantized
+  `--stage-progress` (no rAF):
+  - tick 1: the frame's rules extend from the centre and the corner latches turn 90° and lock;
+  - tick 2: the heading plate drops onto its stop;
+  - tick 3: the main content slides up on its rail, items staggered one tooth apart;
+  - tick 4: links and secondary lines.
+  Closing runs it backwards. Every move is transform/opacity (compositor-friendly, cheaper than
+  the clip path).
+- **A visible drive train on every plate**: the foot diamond becomes a meshed gear and pinion
+  (engraved), counter-rotating one tooth per tick and idling on the escapement at rest. **The
+  crest becomes a rack**: the lit moon is a carriage that steps from the previous chapter's
+  station to this one as the plate assembles, so the waxing happens mechanically on screen.
+- **Idle life**: gear trains tick; a few sparkles per plate twinkle on staggered loops; the
+  Commission ring turns one notch every couple of seconds like a clock. All off under reduced
+  motion.
+- **Interaction** (pointer events write CSS vars directly; no rAF):
+  - tarot cards: pointer tilt with a moving gold sheen, lift out of the spread on hover;
+  - arch panels: the emblem turns a tick, the arch lifts, the inner rule brightens;
+  - process moons: hovering a step turns its wheel and lights it;
+  - ledger rows: a pawl slides along the dotted leader to the hovered row.
+  Opt-in tick sounds through the existing sound provider later.
+- **Manifesto rewritten as a sequence, top to bottom** (copy proposed, flagged):
+  1. "Most of the web is assembled." (small, muted)
+  2. "Some of it is *made*." (display; *made* in the flourish face)
+  3. the hand emblem with "Two disciplines, one hand." directly under it;
+  4. the two halves hanging from the emblem by engraved arms, one short line each:
+     *The art*: "I art-direct, illustrate and animate a world for your brand."
+     *The engineering*: "I build it to load fast, work for everyone, and stay yours to edit."
+  5. the difference: "No hand-off between the person who imagines it and the person who builds it."
+     + *About the studio*.
+- **The Work as a tarot spread, not a row**: the cards are fanned on an arc (−7°, −2.5°, 2.5°, 7°),
+  and each one is its own card:
+  - a window shape per card: round arch, pointed arch, ogee, porthole;
+  - a project tint in the card wash (Lunares violet, Desmolde red, MOS turquoise, Mario forest);
+  - a glyph by the numeral: crescent, torn edge, drips, leaf.
+  **New portrait captures** of the live sites (660×810 and 440×540 at DPR 2, several moments
+  into each opening). They are being taken into the session scratchpad; pick the frames and
+  store them as `public/projects/<slug>/plate.webp`.
+- **Headings**: the illuminated initial becomes a bare versal (the decorative capital in foil
+  with a vine behind it, on the baseline, no box) so the word reads whole. The boxed drop cap
+  stays for paragraph openings.
+- Then the remaining first-pass items (mobile, PT, `/system`, docs, build).
