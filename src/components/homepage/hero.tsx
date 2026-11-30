@@ -41,7 +41,7 @@ export function Hero() {
                 {/* AI-generated engraving (TASK-illustration-pipeline.md, provenance table) */}
                 <Image src="/art/medallion-sun-moon.webp" alt="" width={720} height={720} priority className="size-full object-contain" />
               </PhaseRing>
-              <p className="flex items-center gap-2.5 font-caps text-[9px] tracking-[0.22em] whitespace-nowrap text-primary/85 uppercase sm:gap-3 sm:text-[11px] sm:tracking-[0.34em]">
+              <p className="flex items-center gap-2.5 font-caps text-[10px] tracking-[0.14em] whitespace-nowrap text-primary/85 uppercase sm:gap-3 sm:text-[12px] sm:tracking-[0.22em]">
                 <Sparkle size={8} />
                 {t("Blessed Moon · Studio · MMXXVI")}
                 <Sparkle size={8} />

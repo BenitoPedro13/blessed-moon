@@ -70,7 +70,7 @@ export function TerminalPanel({
         <SectionHeading number={number} label={t(label)} className="whitespace-nowrap" />
         <TitleRule />
         {status && (
-          <span className="shrink-0 font-caps text-[10px] tracking-[0.22em] text-muted-foreground uppercase">
+          <span className="shrink-0 font-caps text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
             {t(status)}
           </span>
         )}

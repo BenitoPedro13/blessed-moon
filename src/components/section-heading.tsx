@@ -41,7 +41,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <p className={`flex items-center gap-2 font-caps text-[10.5px] tracking-[0.28em] text-muted-foreground uppercase ${className}`}>
+    <p className={`flex items-center gap-2 font-caps text-[11.5px] tracking-[0.18em] text-muted-foreground uppercase ${className}`}>
       <Sparkle size={8} className="shrink-0 text-primary" />
       <span className="text-primary">{toRoman(number)}</span>
       <span aria-hidden="true">·</span>

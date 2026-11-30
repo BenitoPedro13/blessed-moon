@@ -54,9 +54,9 @@ export function TarotPlate({
       <p className="absolute inset-x-0 top-[17%] text-center font-display text-5xl font-light text-gold-sheen">{numeral}</p>
       <div className="absolute inset-x-0 top-[52%] px-[16%] text-center">
         <p className="font-display text-2xl text-foreground italic">{title}</p>
-        {material && <p className="mt-2 font-caps text-[10px] tracking-[0.3em] text-muted-foreground uppercase">{material}</p>}
+        {material && <p className="mt-2 font-caps text-[11px] tracking-[0.2em] text-muted-foreground uppercase">{material}</p>}
       </div>
-      {footer && <p className="absolute inset-x-0 top-[87.4%] text-center font-caps text-[11px] tracking-[0.4em] uppercase">{footer}</p>}
+      {footer && <p className="absolute inset-x-0 top-[87.4%] text-center font-caps text-[12px] tracking-[0.24em] uppercase">{footer}</p>}
     </div>
   );
 }

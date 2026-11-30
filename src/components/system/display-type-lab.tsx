@@ -37,7 +37,7 @@ export function DisplayTypeLab() {
   return (
     <GildedFrame as="section" crest className="mx-auto max-w-6xl" bodyClassName="space-y-12 p-6 sm:p-12">
       <header className="space-y-2">
-        <p className="font-caps text-[11px] tracking-[0.3em] text-primary uppercase">Display lab · two faces in the title</p>
+        <p className="font-caps text-[12px] tracking-[0.2em] text-primary uppercase">Display lab · two faces in the title</p>
         <p className="max-w-2xl text-sm text-muted-foreground">
           The artistic word is set in each candidate and the rest stays in Cormorant Light. Below each title, the same face appears as an illuminated initial.
         </p>
@@ -45,7 +45,7 @@ export function DisplayTypeLab() {
       <ol className="grid gap-x-10 gap-y-14 lg:grid-cols-2">
         {FACES.map((f, i) => (
           <li key={f.name} className="space-y-5">
-            <p className="font-caps text-[10px] tracking-[0.26em] text-muted-foreground uppercase">
+            <p className="font-caps text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
               {String.fromCharCode(65 + i)} · {f.name} <span className="normal-case tracking-normal">— {f.note}</span>
             </p>
             <p className={`${cormorant.className} text-[clamp(2.4rem,5vw,3.6rem)] leading-[0.95] font-light text-foreground`}>

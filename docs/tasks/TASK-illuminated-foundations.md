@@ -32,7 +32,7 @@
 2. **Ground:** the body gets a fixed nebula + grain background, so navy is never flat (refs rule 4). The grain is an inline SVG feTurbulence data URI, from the same recipe as mario/desmolde. It is static, with no animation and no JS. Stars become warm parchment.
 3. **Type** (pairing A, "Atlas"):
    - Cormorant Garamond as `--font-display` (the display serif, light and italic).
-   - Aboreto as `--font-caps` (Deco caps for eyebrows and CTAs).
+   - ~~Aboreto~~ → **Cinzel** (semibold by default) as `--font-caps`, for eyebrows, nav and CTAs. Aboreto's single hairline weight was unreadable at 10–12px on the painted ground (Benito, 30 Nov). Cinzel is Roman inscription caps, so it still reads as engraving. Caps tracking was tightened from 0.2–0.4em to 0.14–0.24em, and sizes went up by 1px.
    - Commissioner as `--font-sans` (body, `FLAR` 70 set on `html`).
    - JetBrains Mono stays as `--font-mono` for tiny technical labels.
    - `--font-heading` points at the display face.
@@ -80,7 +80,7 @@
    - **Second pass:** Benito said the plaque still looked flat.
      - The foil gradient is now real gold leaf (an AI texture) under a bevel: a lit top edge and a shadowed foot.
      - The inner field is recessed, with the opposite bevel.
-     - The letters are debossed.
+     - ~~The letters are debossed~~ → **third pass** ("can't read the buttons"): the leaf texture now lives only on the rim. The inscription field is burnished almost smooth, because the leaf seams were crossing the letters. Labels are set in Cinzel Bold at 12.5–13.5px in near-black.
      - The plaque has a cast shadow and a faint warm bloom.
      - Press drops the plate 1.5px on the escapement easing (`TASK-mechanical-motion.md`).
 

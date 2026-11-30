@@ -122,7 +122,7 @@ export function SiteNav() {
         <LogoMark className="h-4 w-4 text-primary transition-colors group-hover:text-foreground" />
         <span className="hidden font-display text-[1.35rem] leading-none text-foreground italic transition-colors group-hover:text-primary sm:inline">{t("Blessed Moon")}</span>
       </Link>
-      <nav className="hidden items-center gap-7 font-caps text-[11px] tracking-[0.24em] text-muted-foreground uppercase md:flex">
+      <nav className="hidden items-center gap-7 font-caps text-[12px] tracking-[0.16em] text-muted-foreground uppercase md:flex">
         {NAV_LINKS.map((link) => (
           <Link
             key={link.label}
@@ -175,7 +175,7 @@ export function SiteNav() {
                   setMenuOpen(false);
                 }}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`bg-background px-4 py-4 font-caps text-[11px] tracking-[0.2em] uppercase transition-colors hover:bg-royal hover:text-primary ${
+                className={`bg-background px-4 py-4 font-caps text-[12px] tracking-[0.14em] uppercase transition-colors hover:bg-royal hover:text-primary ${
                   isActive(link.href) ? "text-primary" : "text-muted-foreground"
                 }`}
               >
@@ -189,7 +189,7 @@ export function SiteNav() {
                 playClick();
                 setMenuOpen(false);
               }}
-              className="gold-foil col-span-2 px-4 py-4 text-center font-caps text-[11px] tracking-[0.2em] uppercase"
+              className="gold-foil col-span-2 px-4 py-4 text-center font-caps text-[12px] tracking-[0.14em] uppercase"
             >{t("Start a project")}</Link>
           </div>
         </nav>

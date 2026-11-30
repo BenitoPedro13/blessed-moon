@@ -32,7 +32,7 @@ export async function FontTrialLab() {
     <GildedFrame as="section" crest>
       <div className="space-y-6">
         <div className="space-y-2">
-          <p className="font-caps text-[10.5px] tracking-[0.28em] text-primary uppercase">Type · paid-font trials</p>
+          <p className="font-caps text-[11.5px] tracking-[0.18em] text-primary uppercase">Type · paid-font trials</p>
           <h2 className="font-display text-3xl font-light">Try the licensed faces before buying</h2>
           <p className="max-w-prose text-[13.5px] leading-relaxed text-muted-foreground">
             Download a personal-use demo, put the font file in <code className="font-mono text-[12px] text-foreground/80">fonts-trial/</code> at

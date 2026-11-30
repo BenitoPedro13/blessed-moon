@@ -21,7 +21,7 @@ export function SiteFooter() {
   const { playHover, playClick } = useSound();
 
   return (
-    <footer className="flex flex-col gap-3 border-t border-border/60 px-7 py-7 font-caps text-[10px] tracking-[0.2em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between">
+    <footer className="flex flex-col gap-3 border-t border-border/60 px-7 py-7 font-caps text-[11px] tracking-[0.14em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {FOOTER_LINKS.map((link, i) => (
           <span key={link.label} className="flex items-center gap-2">

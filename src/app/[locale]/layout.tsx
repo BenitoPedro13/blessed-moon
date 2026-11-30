@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Aboreto, Ballet, Cinzel_Decorative, Commissioner, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import { Ballet, Cinzel, Cinzel_Decorative, Commissioner, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import { AsciiCanvas } from "@/components/ascii-canvas";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import { BootSequence } from "@/components/boot-sequence";
@@ -22,10 +22,11 @@ const display = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const caps = Aboreto({
+// Inscription caps for nav, buttons and eyebrows. Cinzel replaced Aboreto,
+// whose single hairline weight could not be read at 10–12px (Benito, 30 Nov).
+const caps = Cinzel({
   variable: "--font-caps-face",
   subsets: ["latin"],
-  weight: "400",
 });
 
 // The artistic faces (TASK-overture-plate.md §4): Ballet sets the one
