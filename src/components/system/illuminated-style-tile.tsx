@@ -11,7 +11,9 @@ import {
 } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 
-import { Cartouche, DecoDivider, MoonPhase, Sparkle, Sunburst, TarotPlate } from "@/components/ornament";
+import Image from "next/image";
+
+import { Cartouche, DecoDivider, FrontispieceFrame, MoonPhase, PhaseRing, Sparkle, Sunburst, TarotPlate } from "@/components/ornament";
 
 /**
  * The "Illuminated" style tile (TASK-rebrand-illuminated.md, Phase 0), now
@@ -239,6 +241,21 @@ export function IlluminatedStyleTile() {
         </ol>
         <p className={`${commissioner.className} text-[12.5px]`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
           New moon on arrival, full at the commission. On the live site this is the 3D moon&rsquo;s light orbiting; these are its flat equivalents for process steps and the fallback.
+        </p>
+      </div>
+
+      {/* Frontispiece + emblem */}
+      <div className="space-y-5">
+        <Label>Frontispiece · the hero plate (FrontispieceFrame, PhaseRing, AI medallion)</Label>
+        <div className="relative flex h-[420px] items-center justify-center overflow-hidden" style={{ color: INK.gold }}>
+          <FrontispieceFrame className="inset-4" />
+          <PhaseRing className="w-40">
+            <Image src="/art/medallion-sun-moon.webp" alt="" width={720} height={720} className="size-full object-contain" />
+          </PhaseRing>
+        </div>
+        <p className={`${commissioner.className} text-[12.5px]`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
+          The frame is CSS rules plus fixed-size SVG ornaments, so it never stretches. The ring turns with a stage&rsquo;s scroll progress.
+          The medallion is AI-generated (Magnific, Nano Banana 2.1, 30 Nov 2026) and awaiting Benito&rsquo;s approval.
         </p>
       </div>
 

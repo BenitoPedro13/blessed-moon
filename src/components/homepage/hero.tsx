@@ -1,19 +1,17 @@
 "use client";
 
+import Image from "next/image";
+
 import { useI18n } from "@/components/locale-provider";
-
-
+import { Cartouche, FrontispieceFrame, PhaseRing, Sparkle } from "@/components/ornament";
 import { Reveal } from "@/components/reveal";
 import { ScrollStage } from "@/components/scroll-stage";
-import { Cartouche } from "@/components/ornament";
 
-const CORNER_LABELS = [
-  { label: "B", className: "top-6 left-7 sm:top-8 sm:left-10" },
-  { label: "S", className: "top-6 right-7 sm:top-8 sm:right-10" },
-  { label: "M", className: "bottom-6 left-7 sm:bottom-8 sm:left-10" },
-  { label: "26", className: "bottom-6 right-7 sm:bottom-8 sm:right-10" },
-] as const;
-
+/**
+ * Overture: the homepage opens on a framed plate, after a gold-foil book
+ * cover (TASK-overture-plate.md). The frame holds still while the pin plays
+ * out; only the plate's contents fade and recede into the page.
+ */
 export function Hero() {
   const { t } = useI18n();
 
@@ -22,43 +20,42 @@ export function Hero() {
       aria-label={t("Hero")}
       data-ascii-keyframe="0"
       data-frame-label={t("HERO")}
-      className="relative"
+      className="relative -mt-(--nav-h)"
     >
       <ScrollStage heightMultiplier={2}>
-        <div className="relative flex w-full flex-col items-center px-7 py-24 text-center">
-          {CORNER_LABELS.map((corner) => (
-            <span
-              key={corner.label}
-              aria-hidden="true"
-              style={{ opacity: "calc(1 - var(--stage-progress, 0) * 0.85)" }}
-              className={`absolute font-sans text-xs text-muted-foreground/50 ${corner.className}`}
-            >
-              {t(corner.label)}
-            </span>
-          ))}
-          {/* This block fades/scales out via `--stage-progress` (set by the
-              ScrollStage wrapper above) as the pin plays out — layered on a
-              plain wrapper div rather than on Reveal's own motion.div, so
-              this scroll-pin transform and Reveal's independent mount
-              animation don't fight over the same style properties. */}
+        <div className="relative flex h-dvh w-full flex-col items-center justify-center px-8 pt-24 pb-28 text-center sm:px-16">
+          <FrontispieceFrame className="inset-x-3 top-[calc(var(--nav-h)+0.5rem)] bottom-3 sm:inset-x-6 sm:bottom-6" />
+          {/* a pool of night behind the type, so the painted clouds never sit
+              under running text (contrast), while the frame and the corners
+              keep the full painting */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_44%_46%_at_50%_58%,rgba(11,16,36,0.88),rgba(11,16,36,0.55)_55%,transparent_80%)]" />
           <div
             style={{
               opacity: "calc(1 - var(--stage-progress, 0))",
               transform: "scale(calc(1 - var(--stage-progress, 0) * 0.12))",
             }}
-            className="w-full max-w-4xl"
+            className="relative w-full max-w-5xl"
           >
-            <Reveal className="w-full max-w-4xl">
-              <h1 aria-label={t("Clarity is the feature.")} className="mx-auto flex w-full flex-col items-center font-sans font-semibold tracking-[-0.01em] text-primary uppercase">
-                <span className="text-[clamp(2.75rem,8vw,4.5rem)] leading-none text-primary">{t("CLARITY IS")}</span>
-                <span className="text-[clamp(2.75rem,8vw,4.5rem)] leading-none text-primary">{t("THE FEATURE.")}</span>
+            <Reveal className="flex w-full flex-col items-center">
+              <PhaseRing className="mb-5 w-36 sm:mb-6 sm:w-44">
+                {/* AI-generated engraving (TASK-illustration-pipeline.md, provenance table) */}
+                <Image src="/art/medallion-sun-moon.webp" alt="" width={720} height={720} priority className="size-full object-contain" />
+              </PhaseRing>
+              <p className="flex items-center gap-2.5 font-caps text-[9px] tracking-[0.22em] whitespace-nowrap text-primary/85 uppercase sm:gap-3 sm:text-[11px] sm:tracking-[0.34em]">
+                <Sparkle size={8} />
+                {t("Blessed Moon · Studio · MMXXVI")}
+                <Sparkle size={8} />
+              </p>
+              <h1 className="mt-5 font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.92] font-light tracking-[-0.015em] text-foreground">
+                <span className="foil-text pr-[0.06em] italic">{t("Art,")}</span> {t("engineered")}
+                <br />
+                {t("for the web.")}
               </h1>
-              {/* The first screen says what the studio does and offers the two
-                  next steps, instead of leaving both to the end of the page
-                  (TASK-homepage-conversion-and-navigation.md §2). */}
-              <p className="mx-auto mt-6 max-w-md text-[14px] leading-[1.65] text-muted-foreground sm:text-[15px]">{t("Strategy, design and engineering for founders who need software that holds up.")}</p>
+              <p className="mx-auto mt-7 max-w-xl text-[15px] leading-[1.7] text-muted-foreground sm:text-base">
+                {t("Art direction, illustration-led design and engineering in one hand: sites people remember, built to keep working long after launch.")}
+              </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-5">
-                <Cartouche href="/contact" size="lg">{t("Start a project")}</Cartouche>
+                <Cartouche href="/contact" size="lg">{t("Commission a piece")}</Cartouche>
                 <Cartouche href="/work" variant="line" flourish={false}>{t("See the work")}</Cartouche>
               </div>
             </Reveal>

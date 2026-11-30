@@ -106,7 +106,7 @@ export function SiteNav() {
         borderBottomColor: "color-mix(in oklch, var(--border) calc(var(--nav-chrome) * 100%), transparent)",
         backdropFilter: "blur(calc(var(--nav-chrome) * 6px))",
       } as React.CSSProperties}
-      className="sticky top-0 z-50 flex items-center justify-between border-b px-4 py-4 transition-colors sm:px-7"
+      className="sticky top-0 z-50 flex h-(--nav-h) items-center justify-between border-b px-4 transition-colors sm:px-7"
     >
       {/* The wordmark beside it is `hidden sm:inline` and the mark itself is
           aria-hidden, so below 640px this link had no accessible name at all —
