@@ -1,57 +1,72 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { ChapterEyebrow, ChapterLink } from "@/components/chapter/chapter-heading";
 import { useI18n } from "@/components/locale-provider";
-import { ArchPanel, IlluminatedInitial, MoonPhase, Sunburst } from "@/components/ornament";
+import { MoonPhase, Sunburst } from "@/components/ornament";
 
-const DISCIPLINES = [
-  { title: "The art", line: "Art direction, illustration-led identity, motion, the scene a brand lives in.", emblem: "sun" },
-  { title: "The engineering", line: "Architecture, performance, accessibility, and a CMS the client can run.", emblem: "moon" },
+/** The two halves of the one hand. Lines are new copy (flagged in the task doc). */
+const HALVES = [
+  { title: "The art", line: "I art-direct, illustrate and animate a world for your brand.", emblem: "sun" },
+  { title: "The engineering", line: "I build it to load fast, work for everyone, and stay yours to edit.", emblem: "moon" },
 ] as const;
 
-function Discipline({ title, line, emblem }: (typeof DISCIPLINES)[number]) {
-  const { t } = useI18n();
-  return (
-    <ArchPanel
-      className="w-full max-w-[17rem]"
-      emblem={emblem === "sun" ? <Sunburst rays={21} className="mb-[-2px] w-[78%]" /> : <MoonPhase lit={0.18} size={64} className="mb-3 text-primary" />}
-    >
-      <h3 className="font-display text-[1.7rem] leading-tight text-foreground italic">{t(title)}</h3>
-      <p className="mt-2 text-[14.5px] leading-[1.6] text-foreground/80">{t(line)}</p>
-    </ArchPanel>
-  );
-}
-
 /**
- * Chapter I. A manuscript page: the manifesto opens on an illuminated
- * capital, and under it the two disciplines stand as a sun-and-moon diptych
- * either side of the emblem that joins them, one hand holding brush and
- * compass (TASK-illuminated-homepage-chapters.md §3).
+ * Chapter I, read top to bottom in one column, the order the argument runs
+ * (TASK-illuminated-homepage-chapters.md, second pass):
+ *   the claim (assembled / *made*) → the emblem and its caption → the two
+ *   halves it holds, hanging from it on engraved arms → the difference → About.
+ * Each block is a part of the plate's assembly (`data-part`), so it arrives in
+ * reading order too.
  */
 export function Manifesto() {
   const { t } = useI18n();
-  const opening = t("Most of the web is assembled.");
   return (
-    <div className="flex w-full max-w-6xl flex-col items-center">
-      <ChapterEyebrow numeral="I" label="Manifesto" />
-      <p className="mt-6 max-w-[46rem] text-left font-display text-[clamp(1.3rem,2.05vw,1.8rem)] leading-[1.42] text-foreground/90">
-        <IlluminatedInitial letter={opening.charAt(0)} className="float-left mt-[0.3em] mr-3.5 size-[1.78em] text-[2.4em] sm:mr-4" letterClassName="translate-y-[0.04em]" />
-        <span className="sr-only">{opening.charAt(0)}</span>
-        <span className="text-foreground">{opening.slice(1)}</span>{" "}
-        {t("Some of it is made: a world with its own light, its own material, its own reason to be remembered.")}{" "}
-        {t("I make those, and I engineer them so the wonder doesn't cost speed, access or a working site.")}
-      </p>
-      <div className="mt-9 grid w-full items-end justify-items-center gap-8 sm:grid-cols-[1fr_auto_1fr] sm:gap-6 lg:gap-12">
-        <Discipline {...DISCIPLINES[0]} />
-        <div className="flex flex-col items-center text-center sm:pb-3">
-          {/* AI engraving (TASK-illustration-pipeline.md, provenance) */}
-          <Image src="/art/emblem-one-hand.webp" alt="" width={900} height={900} sizes="240px" className="w-56 lg:w-72" />
-          <p className="-mt-5 font-display text-[1.7rem] text-gold-sheen italic lg:text-[1.9rem]">{t("Two disciplines, one hand.")}</p>
-          <ChapterLink href="/about" className="mt-3">{t("About the studio")}</ChapterLink>
+    <div className="flex w-full max-w-4xl flex-col items-center text-center">
+      <div data-part="head" className="flex flex-col items-center">
+        <ChapterEyebrow numeral="I" label="Manifesto" />
+        <h2 className="mt-5 font-display font-light text-foreground">
+          <span className="block text-[clamp(1.15rem,1.7vw,1.45rem)] text-foreground/75 italic">{t("Most of the web is assembled.")}</span>
+          <span className="mt-1 block text-[clamp(2.5rem,5.2vw,4.3rem)] leading-[1.04] tracking-[-0.01em]">
+            {t("Some of it is")}{" "}
+            <span className="foil-text foil-text-swash font-flourish text-[1.08em] font-normal">{t("made")}</span>
+            <span className="-ml-[0.12em]">.</span>
+          </span>
+        </h2>
+      </div>
+
+      <div data-part="body" style={{ "--i": 0 } as CSSProperties} className="mt-1 flex flex-col items-center">
+        {/* AI engraving (TASK-illustration-pipeline.md, provenance) */}
+        <Image src="/art/emblem-one-hand.webp" alt="" width={900} height={900} sizes="200px" className="w-36 sm:w-44 lg:w-48" />
+        <p className="-mt-4 font-display text-[1.45rem] leading-tight text-gold-sheen italic sm:text-[1.6rem]">{t("Two disciplines, one hand.")}</p>
+      </div>
+
+      <div data-part="body" style={{ "--i": 1 } as CSSProperties} className="w-full max-w-3xl">
+        {/* the arms: a stem from the caption, a bar, a drop to each half */}
+        <svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true" className="mx-auto h-8 w-[56%] text-primary" fill="none" stroke="currentColor">
+          <path d="M200 1V14M100 14H300M100 14V31M300 14V31" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d="M200 14m-3.5 0 3.5-3.5 3.5 3.5-3.5 3.5Z" className="fill-background" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-10">
+          {HALVES.map((half) => (
+            <div key={half.title} className="flex flex-col items-center">
+              <span aria-hidden="true" className="flex h-11 items-end">
+                {half.emblem === "sun" ? <Sunburst rays={17} className="w-[5.25rem] text-primary" /> : <MoonPhase lit={0.18} size={36} className="text-primary" />}
+              </span>
+              <h3 className="mt-1.5 font-display text-[1.6rem] leading-tight text-foreground italic">{t(half.title)}</h3>
+              <p className="mt-1.5 max-w-[19rem] text-[15px] leading-[1.6] text-pretty text-foreground/85">{t(half.line)}</p>
+            </div>
+          ))}
         </div>
-        <Discipline {...DISCIPLINES[1]} />
+      </div>
+
+      <div data-part="foot" className="mt-7 flex flex-col items-center">
+        <p className="max-w-xl font-display text-[clamp(1.2rem,1.7vw,1.4rem)] leading-snug text-balance text-foreground/90 italic">
+          {t("No hand-off between the person who imagines it and the person who builds it.")}
+        </p>
+        <ChapterLink href="/about" className="mt-3.5">{t("About the studio")}</ChapterLink>
       </div>
     </div>
   );

@@ -193,7 +193,7 @@ until the nav copy (`Work · What I make · About · Commission`) is approved.
 - [ ] Mobile (390×844), reduced-motion/no-JS pass, PT strings in `pt.json`, `/system` panel, CLAUDE.md/README updates, `pnpm build`
 - Deferred to pre-merge (Benito): profile, long scroll check
 
-## Second pass (Benito's review, 30 Nov 2026), planned, not built
+## Second pass (Benito's review, 30 Nov 2026), built (checkpoint)
 
 Benito: *"I don't feel the movement as part of a mechanism … people need to read in the right
 order … the manifesto is a wall of text, I didn't understand what I do or how it's different …
@@ -261,3 +261,59 @@ executed weakly."*
   with a vine behind it, on the baseline, no box) so the word reads whole. The boxed drop cap
   stays for paragraph openings.
 - Then the remaining first-pass items (mobile, PT, `/system`, docs, build).
+
+### Built (checkpoint, 30 Nov 2026)
+
+- Assembly replaces the iris: `--a` (0–4) off the quantized progress; dial → rules and corner
+  latches → heading → body (staggered by `--i`) → foot; reverses on exit. `data-assembly="armed"`
+  replaces `data-iris`. `PlateFrame` is drawn above the night pane so the crest is never dimmed.
+- Crest is a rack (`PhaseRule`): the carriage steps from the previous station and changes phase on
+  arrival. Foot is a 12-tooth gear between two 7-tooth pinions (`gearPath`, `ornament/gear.ts`),
+  turning one tooth per step and idling on the escapement. Plate sparkles twinkle; the Commission
+  bezel advances one tick every 2 s.
+- Interaction: tarot pointer tilt + sheen + drawn out of the fan; arch lift + emblem tick + inner
+  rule; process step hover lights the moon and turns its wheel; ledger pawl runs the leader.
+- Manifesto as a single top-to-bottom sequence; Work as a fanned spread with four distinct cards
+  (`TarotPlate` `shape` / `tint` / `glyph`), portrait plates from the live sites
+  (`public/projects/<slug>/plate.webp`; Mario's from its forest canvas, full-viewport).
+- Headings open on a bare `Versal`; Process step text sits on a pool of night.
+- New copy awaiting Benito: "Some of it is *made*." · "I art-direct, illustrate and animate a world
+  for your brand." · "I build it to load fast, work for everyone, and stay yours to edit." ·
+  "No hand-off between the person who imagines it and the person who builds it." (PT pending.)
+
+## Third pass, proposed: one stage, living illustrations (Benito, 30 Nov 2026), awaiting go-ahead
+
+Benito: *"what if instead of scrolling through the sections everything would just convert from one
+state to the next as a stage … the illustrations should be alive, they are still."*
+
+### One stage
+
+The six chapters become layers of **one** pinned stage, the way the old homepage was one window:
+the plate (frame, crest, foot train) never leaves; only its contents are swapped by the machine.
+
+- One tall pin; progress split into six segments. Per layer, the same `--a` assembly, computed from
+  its own segment: the outgoing chapter disassembles (4 → 0) while the incoming one assembles
+  (0 → 4). The frame stays assembled throughout.
+- The crest carriage advances one station per chapter **in place**, so the moon waxes on screen
+  from crescent to full across the whole page, and the foot train turns between chapters.
+- Shared elements hand over where it means something: the hand emblem stays as the "made by"
+  mark; the tarot spread is re-dealt into the four arches; the arches' emblems drop into the four
+  process moons; the full moon becomes the Commission ring.
+- Contract carried over from `ScrollMorphStage`: inactive layers are `inert`, focus inside a layer
+  scrolls to its segment; `data-ascii-keyframe` / anchors become zero-size markers at segment
+  centres; analytics dwell per layer; flow fallback when a layer cannot fit (mobile short screens,
+  reduced motion), never clipping.
+- Not scroll-jacking: native scroll still drives it. Optional later: settle on whole chapters
+  (proximity snap) if a gesture between chapters feels unresolved.
+
+### Living illustrations
+
+- **Tarot windows play the real site**: short muted loops recorded from each live site (the same
+  portrait framing as `plate.webp`, which becomes the poster), autoplay only while the card is on
+  stage, paused under reduced motion.
+- **Painted sky (step 3 of the original order)**: clouds separated into layers that drift and
+  breathe on slow, offset loops; gold leaf catches a moving light (a highlight masked by the
+  gold-leaf alpha). New Magnific layers needed (credits reported before spending).
+- **Emblems articulated**: the engravings vectorised (or redrawn) so parts move: the sun-eye's
+  rays turn, the quill writes a stroke, the stage curtain sways, the orrery gears mesh with the
+  foot train, the hand's compass opens.

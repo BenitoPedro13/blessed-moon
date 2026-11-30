@@ -36,28 +36,33 @@ function ProcessMoon({ lit, label }: { lit: number; label: string }) {
 
 /**
  * Chapter IV: four steps as four moons on one dotted orbit, after the moth
- * card's phase row. Inside the pin the moons light one by one, each a ratchet
- * tick off `--stage-progress` (`.process-step`, globals.css); outside it
- * (flow, reduced motion, no JS) all four are lit.
+ * card's phase row. Once the plate is assembled the moons light one by one,
+ * each a ratchet tick off `--stage-progress` (`.process-step`, globals.css);
+ * outside the pin (flow, reduced motion, no JS) all four are lit. Hovering a
+ * step turns its wheel two teeth and lights it.
  */
 export function Process() {
   const { t } = useI18n();
   return (
     <div className="flex w-full max-w-6xl flex-col items-center text-center">
-      <ChapterEyebrow numeral="IV" label="Process" />
-      <ChapterHeading text="From new moon to full." className="mt-4" size="md" />
+      <div data-part="head" className="flex flex-col items-center">
+        <ChapterEyebrow numeral="IV" label="Process" />
+        <ChapterHeading text="From new moon to full." className="mt-4" size="md" />
+      </div>
       <div className="relative mt-10 w-full max-w-5xl">
         {/* the orbit: a shallow dotted arc through the four moons */}
-        <svg aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-28 w-full text-primary lg:block" fill="none" stroke="currentColor">
+        <svg aria-hidden="true" data-part="body" viewBox="0 0 1000 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-28 w-full text-primary lg:block" fill="none" stroke="currentColor">
           <path d="M20 96C300 -4 700 -4 980 96" strokeWidth="1.2" strokeDasharray="1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
         <ol className="relative grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((step, k) => (
-            <li key={step.title} className={`process-step flex flex-col items-center ${k === 1 || k === 2 ? "lg:-mt-5" : "lg:mt-5"}`} style={{ "--k": k } as CSSProperties}>
+            <li key={step.title} data-part="body" className={`process-step relative flex flex-col items-center ${k === 1 || k === 2 ? "lg:-mt-5" : "lg:mt-5"}`} style={{ "--k": k } as CSSProperties}>
               <ProcessMoon lit={step.lit} label={t(`${step.phase} moon`)} />
-              <p className="mt-4 font-caps text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">{["I", "II", "III", "IV"][k]}</p>
-              <h3 className="mt-1.5 font-display text-[1.6rem] leading-[1.1] text-foreground italic">{t(step.title)}</h3>
-              <p className="mt-2 max-w-[15rem] text-[14.5px] leading-[1.6] text-pretty text-foreground/85">{t(step.line)}</p>
+              {/* a pool of night under the words, so they never sit on a painted cloud */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-[-1.5rem] top-[5.5rem] bottom-[-1.25rem] bg-[radial-gradient(closest-side,rgba(11,16,36,0.88),rgba(11,16,36,0.6)_60%,transparent)] lg:top-[6.5rem]" />
+              <p className="relative mt-4 font-caps text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">{["I", "II", "III", "IV"][k]}</p>
+              <h3 className="relative mt-1.5 font-display text-[1.6rem] leading-[1.1] text-foreground italic">{t(step.title)}</h3>
+              <p className="relative mt-2 max-w-[15rem] text-[14.5px] leading-[1.6] text-pretty text-foreground/85">{t(step.line)}</p>
             </li>
           ))}
         </ol>

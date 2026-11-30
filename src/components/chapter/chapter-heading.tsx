@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/components/locale-provider";
 import Link from "@/components/localized-link";
-import { IlluminatedInitial, Sparkle } from "@/components/ornament";
+import { Sparkle, Versal } from "@/components/ornament";
 
 /** The eyebrow every plate opens with: `II · The Work` in inscription caps between sparkles. */
 export function ChapterEyebrow({ numeral, label, className = "" }: { numeral: string; label: string; className?: string }) {
@@ -19,10 +19,11 @@ export function ChapterEyebrow({ numeral, label, className = "" }: { numeral: st
 }
 
 /**
- * A chapter heading that opens on an illuminated capital, as a manuscript
- * page opens its chapter. The capital is taken from the *translated* heading,
- * so Portuguese gets its own letter; the real first letter stays in the
- * `<h2>` (visually hidden) so the heading reads whole to assistive tech.
+ * A chapter heading that opens on a versal: the decorated capital, in foil,
+ * set in the line on its baseline (no box, so the word reads whole). The
+ * capital is taken from the *translated* heading, so Portuguese gets its own
+ * letter; the real first letter stays in the `<h2>` (visually hidden) so the
+ * heading reads whole to assistive tech.
  */
 export function ChapterHeading({ text, className = "", size = "lg" }: { text: string; className?: string; size?: "lg" | "md" }) {
   const { t } = useI18n();
@@ -31,16 +32,10 @@ export function ChapterHeading({ text, className = "", size = "lg" }: { text: st
   const rest = heading.slice(1);
   const lg = size === "lg";
   return (
-    <h2 className={`flex items-center gap-2.5 font-display font-light tracking-[-0.01em] text-foreground sm:gap-3 ${lg ? "text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.02]" : "text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.05]"} ${className}`}>
-      <IlluminatedInitial
-        letter={first}
-        className={lg ? "size-[1.55em] text-[1.18em]" : "size-[1.6em] text-[1.2em]"}
-        letterClassName="translate-y-[0.04em]"
-      />
-      <span className="text-left text-balance">
-        <span className="sr-only">{first}</span>
-        {rest}
-      </span>
+    <h2 className={`font-display font-light tracking-[-0.01em] text-balance text-foreground ${lg ? "text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.06]" : "text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.1]"} ${className}`}>
+      <Versal letter={first} className="mr-[0.02em] text-[1.32em] leading-none" />
+      <span className="sr-only">{first}</span>
+      {rest}
     </h2>
   );
 }

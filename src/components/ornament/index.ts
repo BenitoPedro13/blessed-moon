@@ -10,3 +10,5 @@ export { PhaseRing } from "./phase-ring";
 export { IlluminatedInitial } from "./illuminated-initial";
 export { ArchPanel } from "./arch-panel";
 export { PhaseRule, PHASE_STATIONS, litPath } from "./phase-rule";
+export { Versal } from "./versal";
+export type { TarotGlyph, TarotWindow } from "./tarot-plate";

@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { gearPath } from "./gear";
+
 /** The dark limb of a moon at fraction `lit` (0 new … 1 full), as a path over
  * a lit disc of radius r centred on the origin. Same geometry as MoonPhase. */
 function litPath(lit: number, r: number) {
@@ -11,16 +13,7 @@ function litPath(lit: number, r: number) {
 /** 48 trapezoid teeth between the root circle (r 92.5) and the tips (r 99):
  * one path, built once. Tooth pitch is 7.5°, which is what lets the idle tick
  * loop seamlessly (globals.css `.orrery-idle`). */
-export const GEAR = (() => {
-  const teeth = 48, root = 92.5, tip = 99, pitch = (Math.PI * 2) / teeth;
-  const pt = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
-  let d = "";
-  for (let i = 0; i < teeth; i++) {
-    const a = i * pitch;
-    d += `${i ? "L" : "M"}${pt(root, a)}L${pt(tip, a + pitch * 0.18)}L${pt(tip, a + pitch * 0.42)}L${pt(root, a + pitch * 0.6)}`;
-  }
-  return d + "Z";
-})();
+export const GEAR = gearPath(48, 92.5, 99);
 
 const PHASES = Array.from({ length: 12 }, (_, i) => {
   const lit = i <= 6 ? i / 6 : (12 - i) / 6;
