@@ -29,6 +29,8 @@
   --font-heading: var(--font-display-face);
   --font-display: var(--font-display-face), "Cormorant Garamond", Georgia, serif;
   --font-caps: var(--font-caps-face), var(--font-sans);
+  --font-flourish: var(--font-flourish-face), var(--font-display);
+  --font-initial: var(--font-initial-face), var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -75,6 +77,10 @@
 }
 
 :root {
+  /* mechanical motion (TASK-mechanical-motion.md) */
+  --ease-escapement: cubic-bezier(0.34, 1.56, 0.5, 1);
+  --ease-machine: linear(0, 0.5 18%, 0.86 34%, 1.02 52%, 0.995 70%, 1);
+  --tick: 0.42s;
   /* the sticky nav's fixed height; the hero tucks under it (TASK-overture-plate.md) */
   --nav-h: 4.25rem;
   --background: oklch(1 0 0);
@@ -189,6 +195,8 @@
     color: var(--primary);
     outline-offset: 6px;
     isolation: isolate;
+    /* the plaque sits on the page: a cast shadow plus a faint warm bloom */
+    filter: drop-shadow(0 5px 7px rgba(2, 4, 14, 0.6)) drop-shadow(0 0 14px rgba(217, 181, 106, 0.16));
   }
   .cartouche[data-size="sm"] { --tip: 11px; --h: 36px; --px: 20px; }
   .cartouche[data-size="lg"] { --tip: 18px; --h: 54px; --px: 38px; }
@@ -204,7 +212,13 @@
     height: var(--h);
     padding-inline: var(--px);
     clip-path: var(--hex);
-    background: linear-gradient(180deg, var(--gold-sheen), var(--primary) 52%, var(--gold-shadow));
+    /* real gold leaf (public/art/gold-leaf.webp, TASK-illustration-pipeline.md)
+       under a bevel: a lit top edge and a shadowed foot, so the rim reads as
+       raised metal rather than a gradient fill. */
+    background:
+      linear-gradient(180deg, rgba(255, 246, 214, 0.75) 0, rgba(255, 246, 214, 0) 26%, rgba(0, 0, 0, 0) 62%, rgba(58, 38, 8, 0.6) 100%),
+      url("/art/gold-leaf.webp") 18% 30% / 280px auto,
+      var(--primary);
     overflow: hidden;
   }
   /* Four stacked hexagons, each inset: rim, field, inner rule, inner field.
@@ -220,7 +234,16 @@
   }
   .cartouche-plate::before { z-index: 0; inset: 1.2px 1.6px; background: transparent; }
   .cartouche-plate::after { z-index: 1; inset: 4px 5.5px; background: color-mix(in oklch, var(--gold-shadow) 85%, transparent); }
-  .cartouche-inner { z-index: 2; inset: 5px 7px; background: linear-gradient(180deg, color-mix(in oklch, var(--gold-sheen) 85%, var(--primary)), var(--primary) 60%, color-mix(in oklch, var(--primary) 70%, var(--gold-shadow))); }
+  /* the inner field is recessed: the rim casts a shadow on its top edge and
+     the foot catches light, the opposite of the rim's bevel */
+  .cartouche-inner {
+    z-index: 2;
+    inset: 5px 7px;
+    background:
+      linear-gradient(180deg, rgba(58, 38, 8, 0.42) 0, rgba(58, 38, 8, 0) 30%, rgba(255, 244, 205, 0) 72%, rgba(255, 244, 205, 0.32) 100%),
+      url("/art/gold-leaf.webp") 64% 58% / 280px auto,
+      var(--primary);
+  }
 
   .cartouche-label {
     position: relative;
@@ -233,12 +256,14 @@
     letter-spacing: 0.26em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--background);
-    text-shadow: 0 1px 0 color-mix(in oklch, var(--gold-sheen) 60%, transparent);
+    /* debossed: pressed into the metal, so the shadow sits above each stroke
+       and the highlight below it */
+    color: #3b2a0c;
+    text-shadow: 0 -1px 0 rgba(40, 26, 4, 0.35), 0 1px 0 rgba(255, 242, 200, 0.6);
   }
   .cartouche[data-size="lg"] .cartouche-label { font-size: 12px; }
   .cartouche[data-size="sm"] .cartouche-label { font-size: 10px; gap: 0.55em; }
-  .cartouche-star { color: color-mix(in oklch, var(--background) 75%, var(--gold-shadow)); transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+  .cartouche-star { color: #3b2a0c; transition: transform var(--tick) var(--ease-escapement); }
 
   /* the band of light that crosses the metal */
   .cartouche-sheen {
@@ -251,10 +276,10 @@
   }
 
   /* line variant: gold hairline plaque on night */
-  .cartouche[data-variant="line"] .cartouche-plate { background: var(--primary); }
   .cartouche[data-variant="line"] .cartouche-plate::before { background: color-mix(in oklch, var(--background) 86%, var(--royal)); }
   .cartouche[data-variant="line"] .cartouche-plate::after { background: color-mix(in oklch, var(--primary) 55%, transparent); }
-  .cartouche[data-variant="line"] .cartouche-inner { background: color-mix(in oklch, var(--background) 86%, var(--royal)); }
+  .cartouche[data-variant="line"] .cartouche-plate { background: url("/art/gold-leaf.webp") 30% 40% / 280px auto, var(--primary); }
+  .cartouche[data-variant="line"] .cartouche-inner { background: linear-gradient(180deg, color-mix(in oklch, var(--royal) 70%, var(--background)), var(--background) 70%); }
   .cartouche[data-variant="line"] .cartouche-label { color: var(--primary); text-shadow: none; }
   .cartouche[data-variant="line"] .cartouche-star { color: var(--primary); }
   .cartouche[data-variant="line"] .cartouche-sheen { background: linear-gradient(105deg, transparent 35%, color-mix(in oklch, var(--primary) 30%, transparent) 50%, transparent 65%); mix-blend-mode: normal; }
@@ -273,13 +298,15 @@
   .cartouche-flourish[data-side="right"] { left: calc(100% - 4px); transform: translateY(-50%) scaleX(-1); }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cartouche-sheen { transition: transform 0.9s cubic-bezier(.3,.6,.2,1); }
+    .cartouche-sheen { transition: transform 0.8s var(--ease-machine); }
     .cartouche:hover .cartouche-sheen,
     .cartouche:focus-visible .cartouche-sheen { transform: translateX(110%); }
     .cartouche:hover .cartouche-star { transform: rotate(90deg) scale(1.25); }
     .cartouche:hover .cartouche-flourish[data-side="left"] { transform: translate(-4px, -50%); opacity: 1; }
     .cartouche:hover .cartouche-flourish[data-side="right"] { transform: translate(4px, -50%) scaleX(-1); opacity: 1; }
-    .cartouche:active .cartouche-plate { filter: brightness(0.94); }
+    /* pressed: the plate drops a millimetre into its seat */
+    .cartouche .cartouche-plate { transition: transform var(--tick) var(--ease-escapement), filter 0.2s; }
+    .cartouche:active .cartouche-plate { transform: translateY(1.5px); filter: brightness(0.92); }
   }
 }
 
@@ -301,6 +328,35 @@
   }
   @keyframes frontis-draw { from { stroke-dashoffset: 1; } }
   @keyframes frontis-fade { from { opacity: 0; } }
+}
+
+/* ── Orrery (PhaseRing) — ratchet, never glide (TASK-mechanical-motion.md) ── */
+@layer components {
+  .orrery-gear,
+  .orrery-idle,
+  .orrery-phases {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* quantized: the transform only changes when the progress crosses a tooth,
+     so the transition fires once per tick — a pawl dropping into place */
+  .orrery-gear {
+    transform: rotate(calc(round(down, var(--stage-progress, 0) * 24, 1) * 7.5deg));
+    transition: transform var(--tick) var(--ease-escapement);
+  }
+  .orrery-phases {
+    transform: rotate(calc(round(down, var(--stage-progress, 0) * 12, 1) * -15deg));
+    transition: transform 0.7s var(--ease-machine);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* at rest the gear still ticks, one tooth (7.5deg = one pitch) per beat;
+       the loop restart is invisible because a gear one tooth on looks the same */
+    .orrery-idle { animation: orrery-tick 1.6s infinite; }
+  }
+  @keyframes orrery-tick {
+    0%, 72% { transform: rotate(0deg); animation-timing-function: var(--ease-escapement); }
+    100% { transform: rotate(7.5deg); }
+  }
 }
 
 @layer base {

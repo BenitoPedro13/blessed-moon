@@ -43,6 +43,7 @@ import { TerminalPanel } from "@/components/terminal-panel";
 import { FrameLoopReadout } from "./frame-loop-readout";
 import { MoonPathReadout } from "./moon-path-readout";
 import { IlluminatedStyleTile } from "@/components/system/illuminated-style-tile";
+import { DisplayTypeLab } from "@/components/system/display-type-lab";
 import { FontTrialLab } from "@/components/system/font-trial-lab";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -125,7 +126,8 @@ export default function SystemPage() {
 
       <IlluminatedStyleTile />
 
-      <FontTrialLab />
+        <DisplayTypeLab />
+        <FontTrialLab />
 
       <section className="space-y-4">
         <h2 className="font-sans text-xl font-semibold tracking-[-0.01em] text-foreground">

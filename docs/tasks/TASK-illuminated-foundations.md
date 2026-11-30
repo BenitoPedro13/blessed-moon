@@ -77,6 +77,12 @@
      - Sizes `sm`/`md`/`lg`.
    - **Usage:** used by the nav CTA and the hero.
    - **Element:** it renders a localized link or a button.
+   - **Second pass:** Benito said the plaque still looked flat.
+     - The foil gradient is now real gold leaf (an AI texture) under a bevel: a lit top edge and a shadowed foot.
+     - The inner field is recessed, with the opposite bevel.
+     - The letters are debossed.
+     - The plaque has a cast shadow and a faint warm bloom.
+     - Press drops the plate 1.5px on the escapement easing (`TASK-mechanical-motion.md`).
 
 **Perf finding:** the first ground used `background-attachment: fixed` on `body`. That dropped `/` from 60.0 to **50.9 fps** median, with 7.0% of frames over 33ms (`pnpm run profile --cpu 4 --runs 5`), because Chromium repainted the whole ground every scroll frame. The fix moves it to a `position: fixed` `body::before` layer, which is composited once.
 

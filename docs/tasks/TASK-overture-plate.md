@@ -32,6 +32,13 @@ Nothing frames it. Against `fb3b214…` (the foil book cover) and `image.png`, i
    - **CTAs:** *Commission a piece* (gold `Cartouche`) and *See the work* (line). The new label follows copy.md's recommendation; the nav CTA stays "Start a project" until the copy pass.
    - **Translations:** the PT strings are added to `pt.json`.
 
+4. **Two faces in the title, and a place for the artistic faces.** Added 30 Nov after Benito's review: *"use two different typefaces in the hero title"* and *"use those really artistic typefaces somewhere"*.
+   - **Display lab on `/system`.** Candidate pairs set as the real hero title. The artistic word ("Art,") uses one of Ballet, Kalnia Glaze, Monsieur La Doulaise, Cinzel Decorative, Federant or Pinyon Script, and the rest stays in Cormorant. Each face is loaded only by the `/system` module.
+   - **Hero.** It takes the chosen pair. The artistic face is loaded with `next/font` as `--font-flourish`, and is preloaded only on the route that uses it.
+   - **Illuminated initials** (`IlluminatedInitial`, `src/components/ornament/illuminated-initial.tsx`). This is where the artistic faces live: one manuscript drop cap per chapter, a decorative capital inside a gilded square with a Nouveau vine, as in an illuminated manuscript.
+     - The letter is `aria-hidden`, and the real first letter stays in the text for screen readers.
+     - The paid demo faces (Dreams Mount, NEWMOON) can be tried here through the dev-only trial lab, and swapped in after a licence is bought.
+
 **Rejected:** a single stretched full-viewport SVG for the frame. With `preserveAspectRatio="none"` the corners distort at every aspect ratio except the one it was drawn at.
 
 ## Why
@@ -49,3 +56,6 @@ The hero is the page's thesis. A framed plate with an emblem and display serif i
 | `src/app/globals.css` | edit | `.foil-text`, frame draw-in keyframes |
 | `src/lib/i18n/pt.json` | edit | new strings |
 | `src/components/system/illuminated-style-tile.tsx` | edit | `/system` panel for the two new components |
+| `src/components/system/display-type-lab.tsx` | new | two-face title pairs + initials |
+| `src/components/ornament/illuminated-initial.tsx` | new | manuscript drop cap |
+| `src/app/[locale]/layout.tsx` | edit | `--font-flourish` |

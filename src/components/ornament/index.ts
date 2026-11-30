@@ -7,3 +7,4 @@ export { TarotPlate } from "./tarot-plate";
 export { Cartouche } from "./cartouche";
 export { FrontispieceFrame } from "./frontispiece-frame";
 export { PhaseRing } from "./phase-ring";
+export { IlluminatedInitial } from "./illuminated-initial";

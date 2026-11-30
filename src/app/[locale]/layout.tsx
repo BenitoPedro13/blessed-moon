@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Aboreto, Commissioner, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import { Aboreto, Ballet, Cinzel_Decorative, Commissioner, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import { AsciiCanvas } from "@/components/ascii-canvas";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import { BootSequence } from "@/components/boot-sequence";
@@ -26,6 +26,22 @@ const caps = Aboreto({
   variable: "--font-caps-face",
   subsets: ["latin"],
   weight: "400",
+});
+
+// The artistic faces (TASK-overture-plate.md §4): Ballet sets the one
+// flourished word of the hero title; Cinzel Decorative sets the illuminated
+// chapter initials. Neither ever sets running text.
+const flourish = Ballet({
+  variable: "--font-flourish-face",
+  subsets: ["latin"],
+  axes: ["opsz"],
+});
+
+const initial = Cinzel_Decorative({
+  variable: "--font-initial-face",
+  subsets: ["latin"],
+  weight: "700",
+  preload: false,
 });
 
 const sans = Commissioner({
@@ -99,7 +115,7 @@ export default async function RootLayout({ children, params }: { children: React
       // boot-seen-flag below sets data-boot-seen before hydration.
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`dark ${display.variable} ${caps.variable} ${sans.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
+      className={`dark ${display.variable} ${caps.variable} ${flourish.variable} ${initial.variable} ${sans.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-background text-foreground">
         {/* The scroll-driven sections make the page taller/deeper than a

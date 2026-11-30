@@ -62,6 +62,10 @@ Arcane's Piltover is the spirit (craft meeting progress), not a source: no names
 - **Type:** free faces now, wired through a single `--font-display` token. The paid reference faces are trialled through personal-use demos that are never committed or deployed.
 - **Illustration:** ornament is authored in code. Figurative art is AI-generated and then vectorized, and Benito approves every piece before it ships.
 
+### Motion: a celestial machine
+
+Benito asked for Arcane-like mechanical movement. The motion language is an orrery: ratchets, meshed gears, escapement ticks and hard stops. It is specified in `TASK-mechanical-motion.md`. The art is the face; the machine turns it.
+
 ### Through-line motif: the moon waxes
 
 The homepage begins on a new moon, and each chapter advances one phase. The commission CTA lands on the **full moon**, the "blessed moon".
