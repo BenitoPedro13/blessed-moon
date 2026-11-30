@@ -47,7 +47,7 @@ export function Hero() {
                 <Sparkle size={8} />
               </p>
               <h1 className="mt-5 font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.92] font-light tracking-[-0.015em] text-foreground">
-                <span className="foil-text pr-[0.1em] font-flourish text-[1.05em] font-normal">{t("Art,")}</span> {t("engineered")}
+                <span className="foil-text foil-text-swash font-flourish text-[1.05em] font-normal">{t("Art,")}</span> {t("engineered")}
                 <br />
                 {t("for the web.")}
               </h1>

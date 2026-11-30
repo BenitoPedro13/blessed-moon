@@ -332,6 +332,16 @@
     background-clip: text;
     color: transparent;
   }
+  /* Swash scripts (Ballet) draw far outside their glyph boxes, and
+     background-clip: text only paints inside the element's box, so the
+     flourishes were cut off. Pad the box over the ink and pull the layout
+     back with equal negative margins. */
+  .foil-text-swash {
+    padding: 0.28em 0.42em 0.18em;
+    margin: -0.28em -0.32em -0.18em -0.42em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   /* Base = drawn. The animation only supplies the earlier, undrawn state
      (fill-mode backwards), so a dropped animation still shows the frame. */
   .frontis-draw path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }

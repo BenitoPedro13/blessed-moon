@@ -144,7 +144,7 @@ an artwork.
 | 3 | `TASK-illustration-pipeline.md` | Brief, AI generation, vectorization, review |
 | 4 | `TASK-illuminated-pages.md` | Homepage chapters, `/work`, case pages, `/about`, `/contact` |
 | 5 | `TASK-illuminated-brand-surfaces.md` | Logo, icons, OG/social art, metadata, sounds |
-| 6 | folded into 2 | Living painted sky ground, now part of the moon phase (direction correction); still ships only if the perf median holds |
+| 6 | folded into 2 | **Animate the painted sky** (Benito, 30 Nov: "don't forget to animate this background"). The AI painting `public/art/sky-night.*` is the approved ground. Bring it alive: cloud drift, gold-leaf shimmer, mechanical timing. Ships only if the perf median holds |
 
 ### CLAUDE.md rules this rebrand rewrites (at the end of the phase that makes each true)
 
