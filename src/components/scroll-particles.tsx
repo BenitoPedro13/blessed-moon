@@ -77,8 +77,8 @@ export function ScrollParticles({ className = "" }: { className?: string }) {
     // the alpha into an rgba() colour means the draw below never touches
     // `globalAlpha` at all: a bucket costs exactly one state change.
     const PALETTE = [
-      [233, 231, 225], // #e9e7e1
-      [255, 106, 31], //  #ff6a1f
+      [242, 234, 219], // #f2eadb parchment
+      [217, 181, 106], // #d9b56a gold
     ];
     const styles = PALETTE.flatMap(([r, g, b]) =>
       Array.from(

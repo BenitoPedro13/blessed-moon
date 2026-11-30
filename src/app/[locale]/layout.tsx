@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Aboreto, Commissioner, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import { AsciiCanvas } from "@/components/ascii-canvas";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import { BootSequence } from "@/components/boot-sequence";
@@ -13,9 +13,25 @@ import { translator } from "@/lib/i18n/translate";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Pairing A, "Atlas" (TASK-illuminated-foundations.md). One call per role, so
+// a licensed face replaces a free one here and nowhere else.
+const display = Cormorant_Garamond({
+  variable: "--font-display-face",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+});
+
+const caps = Aboreto({
+  variable: "--font-caps-face",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const sans = Commissioner({
   variable: "--font-sans",
   subsets: ["latin"],
+  axes: ["FLAR"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -83,7 +99,7 @@ export default async function RootLayout({ children, params }: { children: React
       // boot-seen-flag below sets data-boot-seen before hydration.
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
+      className={`dark ${display.variable} ${caps.variable} ${sans.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-background text-foreground">
         {/* The scroll-driven sections make the page taller/deeper than a
@@ -132,8 +148,8 @@ export default async function RootLayout({ children, params }: { children: React
         <LocaleProvider locale={locale}>
         <LenisProvider>
           <StarsBackground
-            className="fixed inset-0 -z-10 bg-transparent"
-            starColor="#e9e7e1"
+            className="fixed inset-0 -z-10 bg-transparent bg-none"
+            starColor="#f3dfa2"
             factor={0.02}
             speed={80}
           />

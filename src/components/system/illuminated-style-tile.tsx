@@ -11,12 +11,13 @@ import {
 } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 
+import { Cartouche, DecoDivider, MoonPhase, Sparkle, Sunburst, TarotPlate } from "@/components/ornament";
+
 /**
- * Phase 0 style tile for the "Illuminated" rebrand (TASK-rebrand-illuminated.md).
- *
- * Self-contained on purpose: the palette lives in this file's own constants
- * and the fonts are loaded only by this module, so nothing here changes the
- * live site's tokens until Phase 1 promotes what Benito approves. Server
+ * The "Illuminated" style tile (TASK-rebrand-illuminated.md, Phase 0), now
+ * also the /system panel for the ornament library (src/components/ornament,
+ * TASK-illuminated-foundations.md). Pairing A is live site-wide; B and C are
+ * loaded only by this module so they can still be compared. Server
  * component, no client JS: every ornament is static SVG.
  */
 
@@ -66,137 +67,6 @@ function luminance(hex: string) {
 function contrast(a: string, b: string) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
-}
-
-// ── Ornament (prototypes; Phase 1 promotes the approved ones) ───────────────
-/** Four-point star, the refs' sparkle. Unit size 20. */
-function Sparkle({ size = 14, className }: { size?: number; className?: string }) {
-  return (
-    <svg viewBox="-10 -10 20 20" width={size} height={size} aria-hidden="true" className={className}>
-      <path d="M0-10C.8-2.4 2.4-.8 10 0 2.4.8.8 2.4 0 10-.8 2.4-2.4.8-10 0-2.4-.8-.8-2.4 0-10Z" fill="currentColor" />
-    </svg>
-  );
-}
-
-/** Deco dividers, after the 22-piece set in ref d4f1f5e…. Width-fluid, fixed height. */
-function DecoDivider({ variant }: { variant: "diamond" | "fan" | "chevron" }) {
-  return (
-    <svg viewBox="0 0 320 28" className="h-7 w-full max-w-80" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">
-      {variant === "diamond" && (
-        <>
-          <path d="M8 14H136M184 14H312M24 10H128M192 10H296M24 18H128M192 18H296" />
-          <path d="M160 2 172 14 160 26 148 14Z M160 7 167 14 160 21 153 14Z" />
-          <path d="M136 14 148 14M172 14 184 14" />
-          <circle cx="8" cy="14" r="2" fill="currentColor" />
-          <circle cx="312" cy="14" r="2" fill="currentColor" />
-        </>
-      )}
-      {variant === "fan" && (
-        <>
-          <path d="M16 20H130M190 20H304M40 24H140M180 24H280" />
-          <path d="M130 20A30 30 0 0 1 190 20" />
-          <path d="M160 20 160 4M160 20 146 7M160 20 174 7M160 20 136 13M160 20 184 13" />
-          <circle cx="16" cy="20" r="1.8" fill="currentColor" />
-          <circle cx="304" cy="20" r="1.8" fill="currentColor" />
-        </>
-      )}
-      {variant === "chevron" && (
-        <>
-          <path d="M4 14H120M200 14H316" />
-          <path d="M120 14 132 6H188L200 14 188 22H132Z" />
-          <path d="M140 14 148 9 156 14 148 19ZM164 14 172 9 180 14 172 19Z" />
-          <path d="M104 8 112 14 104 20M216 8 208 14 216 20" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-/** Half sunburst with alternating ray lengths, after refs 6a09996… and fb3b214…. */
-function Sunburst({ className }: { className?: string }) {
-  const rays = Array.from({ length: 25 }, (_, i) => {
-    const a = Math.PI + (i / 24) * Math.PI;
-    const r0 = 30;
-    const r1 = i % 2 === 0 ? 78 : 58;
-    return `M${(100 + Math.cos(a) * r0).toFixed(1)} ${(90 + Math.sin(a) * r0).toFixed(1)}L${(100 + Math.cos(a) * r1).toFixed(1)} ${(90 + Math.sin(a) * r1).toFixed(1)}`;
-  }).join("");
-  return (
-    <svg viewBox="0 0 200 96" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">
-      <path d={rays} />
-      <path d="M74 90A26 26 0 0 1 126 90" />
-      <path d="M10 90H190M30 94H170" />
-    </svg>
-  );
-}
-
-/**
- * One phase of a waxing moon. `lit` is the illuminated fraction, 0 (new) to
- * 1 (full); the terminator is an ellipse whose x-radius is r·|1 − 2·lit|,
- * bulging toward the lit limb while it's a crescent and away once gibbous.
- */
-function MoonPhase({ lit, size = 44 }: { lit: number; size?: number }) {
-  const r = 20;
-  const rx = Math.abs(1 - 2 * lit) * r;
-  const sweep = lit > 0.5 ? 1 : 0;
-  return (
-    <svg viewBox="-22 -22 44 44" width={size} height={size} aria-hidden="true">
-      <circle r={r} fill={INK.royal} stroke="currentColor" strokeWidth="0.8" />
-      {lit > 0 && <path d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${sweep} 0 ${-r}Z`} fill="currentColor" />}
-    </svg>
-  );
-}
-
-/**
- * Tarot-card plate: double rule, an arch-topped window, corner knots and a
- * crest, after the moth card (image copy.png) and the Coco Breeze arches.
- * Fixed aspect so the arch never distorts.
- */
-function TarotPlate({ numeral, title, material, year }: { numeral: string; title: string; material: string; year: string }) {
-  return (
-    <div className="relative aspect-[300/460] w-[240px] shrink-0 sm:w-[260px]" style={{ color: INK.gold }}>
-      <svg viewBox="0 0 300 460" className="absolute inset-0 size-full" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">
-        <rect x="8" y="8" width="284" height="444" />
-        <rect x="16" y="16" width="268" height="428" strokeWidth="0.6" />
-        {/* arch window */}
-        <path d="M44 372V150A106 106 0 0 1 256 150V372Z" fill={INK.royal} fillOpacity="0.55" />
-        <path d="M52 364V152A98 98 0 0 1 248 152V364Z" strokeWidth="0.5" />
-        {/* title band */}
-        <path d="M30 392H270M30 428H270M30 392V428M270 392V428" />
-        {/* corner knots */}
-        {[
-          [16, 16, 1, 1],
-          [284, 16, -1, 1],
-          [16, 444, 1, -1],
-          [284, 444, -1, -1],
-        ].map(([x, y, sx, sy]) => (
-          <path key={`${x}-${y}`} d={`M${x} ${y + sy * 26}A26 26 0 0 ${sx * sy > 0 ? 0 : 1} ${x + sx * 26} ${y}`} strokeWidth="0.8" />
-        ))}
-        {/* crest */}
-        <path d="M150 30 158 40 150 50 142 40Z" fill="currentColor" />
-        <path d="M110 40H136M164 40H190" />
-        {/* small sun at the foot of the arch */}
-        <path d="M128 372A22 22 0 0 1 172 372" />
-        {Array.from({ length: 9 }, (_, i) => {
-          const a = Math.PI + ((i + 1) / 10) * Math.PI;
-          return <path key={i} d={`M${150 + Math.cos(a) * 26} ${372 + Math.sin(a) * 26}L${150 + Math.cos(a) * 36} ${372 + Math.sin(a) * 36}`} strokeWidth="0.8" />;
-        })}
-        {/* stars in the window */}
-        <path d="M150 112C150.6 120 152 121.4 160 122 152 122.6 150.6 124 150 132 149.4 124 148 122.6 140 122 148 121.4 149.4 120 150 112Z" fill="currentColor" stroke="none" />
-        <circle cx="104" cy="170" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="200" cy="150" r="1.1" fill="currentColor" stroke="none" />
-        <circle cx="186" cy="230" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="96" cy="260" r="1" fill="currentColor" stroke="none" />
-      </svg>
-      <div className="absolute inset-x-0 top-[17%] text-center">
-        <p className={`${cormorant.className} text-5xl font-light`} style={{ color: INK.sheen }}>{numeral}</p>
-      </div>
-      <div className="absolute inset-x-0 top-[52%] text-center">
-        <p className={`${cormorant.className} text-2xl italic`} style={{ color: INK.parchment }}>{title}</p>
-        <p className={`${aboreto.className} mt-2 text-[10px] tracking-[0.3em]`} style={{ color: INK.moonlit }}>{material}</p>
-      </div>
-      <p className={`${aboreto.className} absolute inset-x-0 top-[87.4%] text-center text-[11px] tracking-[0.4em]`} style={{ color: INK.gold }}>{year}</p>
-    </div>
-  );
 }
 
 // ── Layout helpers ───────────────────────────────────────────────────────────
@@ -268,15 +138,15 @@ export function IlluminatedStyleTile() {
       <header className="space-y-4 text-center">
         <div className="flex items-center justify-center gap-3" style={{ color: INK.gold }}>
           <Sparkle size={10} />
-          <Label>Phase 0 · Style tile · for approval</Label>
+          <Label>Style tile · ornament library</Label>
           <Sparkle size={10} />
         </div>
         <h2 id="illuminated-tile" className={`${cormorant.className} text-5xl font-light sm:text-7xl`}>
           <span className="italic" style={{ color: INK.gold }}>Illuminated</span>
         </h2>
         <p className={`${commissioner.className} mx-auto max-w-xl text-[15px] leading-[1.7]`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
-          Gold leaf for the art, engraving for the precision. Nothing on this tile is live yet. It
-          is scoped to this section so the site keeps its current tokens until Phase 1.
+          Gold leaf for the art, engraving for the precision. The palette, pairing A and the
+          ornament below are the live system; pairings B and C stay here for comparison.
         </p>
         <div className="flex justify-center" style={{ color: INK.gold }}>
           <DecoDivider variant="diamond" />
@@ -374,31 +244,21 @@ export function IlluminatedStyleTile() {
 
       {/* Plate + controls */}
       <div className="grid items-center justify-items-center gap-10 sm:grid-cols-[auto_1fr] sm:justify-items-start">
-        <TarotPlate numeral="I" title="Lunares" material="PAINT" year="MMXXVI" />
+        <TarotPlate numeral="I" title="Lunares" material="Paint" footer="MMXXVI" />
         <div className="space-y-6">
           <Label>Plate · controls</Label>
           <p className={`${cormorant.className} text-3xl font-light leading-tight`}>
             Every project a plate; the work is the argument.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#illuminated-tile"
-              className={`${aboreto.className} inline-flex h-11 items-center gap-2 px-6 text-[11px] tracking-[0.28em] outline-offset-4 focus-visible:outline-2`}
-              style={{ background: `linear-gradient(180deg, ${INK.sheen}, ${INK.gold} 55%, ${INK.shadow})`, color: INK.night, outlineColor: INK.sheen }}
-            >
-              <Sparkle size={9} /> Commission a piece
-            </a>
-            <a
-              href="#illuminated-tile"
-              className={`${aboreto.className} inline-flex h-11 items-center border px-6 text-[11px] tracking-[0.28em] outline-offset-4 focus-visible:outline-2`}
-              style={{ borderColor: INK.gold, color: INK.gold, outlineColor: INK.sheen }}
-            >
-              See the work
-            </a>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-6">
+            <Cartouche href="/contact" size="lg">Commission a piece</Cartouche>
+            <Cartouche href="/work" variant="line">See the work</Cartouche>
+            <Cartouche href="/contact" size="sm">Start a project</Cartouche>
           </div>
           <p className={`${commissioner.className} text-[12.5px] leading-relaxed`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
-            The gold CTA is the only filled gold on a screen. Focus rings are sheen, offset so they
-            read against the foil. Arches and chamfers are drawn, not border-radius.
+            The cartouche: an engraved gold plaque with whiplash flourishes, crossed by a band of
+            light on hover. The filled one is the only filled gold on a screen; the line one is the
+            secondary action. Focus rings are sheen, offset clear of the flourishes.
           </p>
         </div>
       </div>

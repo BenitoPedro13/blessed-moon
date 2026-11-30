@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 
 import { subscribeFrame } from "@/components/frame-loop";
 import { LogoMark } from "@/components/logo-mark";
+import { Cartouche } from "@/components/ornament";
 import { useSound } from "@/components/sound-provider";
 import { SoundToggle } from "@/components/sound-toggle";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -119,9 +120,9 @@ export function SiteNav() {
         aria-label={t("Blessed Moon Studio — home")}
       >
         <LogoMark className="h-4 w-4 text-primary transition-colors group-hover:text-foreground" />
-        <span className="hidden font-mono text-xs font-semibold tracking-[3px] text-foreground uppercase transition-colors group-hover:text-primary sm:inline">{t("Blessed_Moon")}</span>
+        <span className="hidden font-display text-[1.35rem] leading-none text-foreground italic transition-colors group-hover:text-primary sm:inline">{t("Blessed Moon")}</span>
       </Link>
-      <nav className="hidden items-center gap-6 font-mono text-[10.5px] tracking-[0.6px] text-muted-foreground uppercase md:flex">
+      <nav className="hidden items-center gap-7 font-caps text-[11px] tracking-[0.24em] text-muted-foreground uppercase md:flex">
         {NAV_LINKS.map((link) => (
           <Link
             key={link.label}
@@ -150,31 +151,18 @@ export function SiteNav() {
             playClick();
             setMenuOpen((open) => !open);
           }}
-          className="inline-flex size-7 items-center justify-center border border-border/80 text-muted-foreground transition-colors hover:border-primary hover:text-primary md:hidden"
+          className="inline-flex size-8 items-center justify-center border border-border text-muted-foreground transition-colors outline-offset-2 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring md:hidden"
         >
           {t(menuOpen ? <X className="size-3.5" /> : <Menu className="size-3.5" />)}
         </button>
-        {/* A plain Link, not `<Button variant="outline">`. That variant carries
-            `dark:hover:bg-input/50`, and a `.dark`-scoped selector outranks the
-            plain `hover:bg-primary` passed in `className` — Tailwind resolves
-            conflicts by specificity and stylesheet order, never by the order
-            classes appear in the attribute. So the site's one persistent CTA
-            filled pale grey on hover instead of amber. Same treatment as every
-            other outlined CTA here (about-teaser, work-case), which has no
-            variant to fight. */}
-        <Link
-          href="/contact"
-          onMouseEnter={playHover}
-          onClick={playClick}
-          className="hidden items-center border border-primary px-4 py-2 font-mono text-[10px] tracking-[0.6px] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground sm:inline-flex"
-        >{t("Start a project")}</Link>
+        <Cartouche href="/contact" size="sm" className="hidden sm:inline-flex">{t("Start a project")}</Cartouche>
       </div>
 
       {menuOpen && (
         <nav
           id="mobile-navigation"
           aria-label={t("Mobile navigation")}
-          className="absolute inset-x-0 top-full border-b border-primary/30 bg-background/95 px-4 py-3 backdrop-blur-md md:hidden"
+          className="absolute inset-x-0 top-full border-b border-border bg-background/95 px-4 py-3 backdrop-blur-md md:hidden"
         >
           <div className="grid grid-cols-2 gap-px border border-border/60 bg-border/60">
             {NAV_LINKS.map((link) => (
@@ -187,7 +175,7 @@ export function SiteNav() {
                   setMenuOpen(false);
                 }}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`bg-background px-4 py-4 font-mono text-[9.5px] tracking-[0.08em] uppercase transition-colors hover:bg-primary hover:text-primary-foreground ${
+                className={`bg-background px-4 py-4 font-caps text-[11px] tracking-[0.2em] uppercase transition-colors hover:bg-royal hover:text-primary ${
                   isActive(link.href) ? "text-primary" : "text-muted-foreground"
                 }`}
               >
@@ -201,7 +189,7 @@ export function SiteNav() {
                 playClick();
                 setMenuOpen(false);
               }}
-              className="col-span-2 bg-primary px-4 py-4 text-center font-mono text-[9.5px] tracking-[0.08em] text-primary-foreground uppercase"
+              className="gold-foil col-span-2 px-4 py-4 text-center font-caps text-[11px] tracking-[0.2em] uppercase"
             >{t("Start a project")}</Link>
           </div>
         </nav>

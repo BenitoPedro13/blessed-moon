@@ -5,7 +5,11 @@ import { useI18n } from "@/components/locale-provider";
 import { SectionHeading } from "@/components/section-heading";
 
 /**
- * The terminal window's look, in one place.
+ * The plate's look, in one place. Restyled for the Illuminated rebrand (a
+ * double hairline rule, set by the outline inside the border); the exports
+ * keep their TUI-era names until Phase 4 retires the morph stage from `/`.
+ *
+ * Originally: the terminal window's look, in one place.
  *
  * The blur is load-bearing, not styling. Content sits over a live WebGL ASCII
  * moon and a star field; without a blurred pane behind it, body copy lands
@@ -19,9 +23,9 @@ import { SectionHeading } from "@/components/section-heading";
  * that aren't a morph stage.
  */
 export const WINDOW_FRAME =
-  "relative border border-panel-edge bg-panel backdrop-blur-md";
+  "relative border border-panel-edge bg-panel outline outline-1 -outline-offset-[6px] outline-sapphire/35 backdrop-blur-md";
 export const WINDOW_TITLEBAR =
-  "flex items-center gap-3 border-b border-panel-edge px-5 py-2.5 sm:px-7";
+  "flex items-center gap-3 border-b border-panel-edge px-5 py-3 sm:px-7";
 export const WINDOW_BODY = "px-5 py-8 short:py-5 sm:px-7 sm:py-10 short:sm:py-6";
 
 /** The title bar's trailing rule. It measures the window and gives the label
@@ -29,7 +33,7 @@ export const WINDOW_BODY = "px-5 py-8 short:py-5 sm:px-7 sm:py-10 short:sm:py-6"
  * line that are the templated terminal move (three accessories where one does
  * the work). */
 export function TitleRule() {
-  return <span aria-hidden="true" className="h-px flex-1 bg-panel-edge" />;
+  return <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-primary/50 via-panel-edge to-transparent" />;
 }
 
 export function TerminalPanel({
@@ -66,7 +70,7 @@ export function TerminalPanel({
         <SectionHeading number={number} label={t(label)} className="whitespace-nowrap" />
         <TitleRule />
         {status && (
-          <span className="shrink-0 font-mono text-[10.5px] tracking-[0.5px] text-muted-foreground">
+          <span className="shrink-0 font-caps text-[10px] tracking-[0.22em] text-muted-foreground uppercase">
             {t(status)}
           </span>
         )}

@@ -111,6 +111,25 @@ All new copy is drafted in `docs/design/rebrand/copy.md` and approved before it 
 - The keyboard sounds.
 - The unused canvasui components, unless the new design uses them.
 
+### Direction correction (30 Nov 2026, after the first Phase 1 screenshots)
+
+Benito: *"I still feel the buttons and etc too simple. I really want this rebranding to make the
+website a piece of art, not to have a feeling of the art direction."*
+
+**The trap:** tokens plus thin gold ornament over ordinary UI reads as *styled*. It is a theme, not
+an artwork.
+
+**The bar from here on:**
+- **Controls are objects.** A button is an engraved gold cartouche with flourishes and light, not
+  a gold rectangle (`Cartouche`, Phase 1). The same applies to nav, cards, form fields and dividers.
+- **Illustration and paint are the substance, not garnish.**
+  - Each homepage chapter is a composed illustrated plate.
+  - The painted moon and a painted sky are the ground the whole site stands on, not an optional
+    Phase 6.
+  - Phase 3's illustration set is scene-scale (full plates), not small emblems.
+- **Measure "art" by the refs, not by UI conventions.** If a section would look at home in a SaaS
+  template with a gold palette swap, it is not done.
+
 ### Phases (each gets its own task doc)
 
 | Phase | Task doc | Scope |
@@ -121,7 +140,7 @@ All new copy is drafted in `docs/design/rebrand/copy.md` and approved before it 
 | 3 | `TASK-illustration-pipeline.md` | Brief, AI generation, vectorization, review |
 | 4 | `TASK-illuminated-pages.md` | Homepage chapters, `/work`, case pages, `/about`, `/contact` |
 | 5 | `TASK-illuminated-brand-surfaces.md` | Logo, icons, OG/social art, metadata, sounds |
-| 6 | optional | Living painted sky ground (port of lunares' ground renderer), only if the perf median holds |
+| 6 | folded into 2 | Living painted sky ground, now part of the moon phase (direction correction); still ships only if the perf median holds |
 
 ### CLAUDE.md rules this rebrand rewrites (at the end of the phase that makes each true)
 

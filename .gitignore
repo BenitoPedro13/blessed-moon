@@ -54,4 +54,4 @@ __pycache__/
 docs/refs/rebranding/*
 !docs/refs/rebranding/README.md
 # Personal-use font demos for the type lab (TASK-rebrand-illuminated.md) — never committed or deployed
-fonts-trial/
+/fonts-trial/

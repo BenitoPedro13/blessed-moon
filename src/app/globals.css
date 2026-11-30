@@ -22,7 +22,13 @@
      lockup's crescent rendered ~35% too wide before this. */
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
-  --font-heading: var(--font-sans);
+  /* Illuminated type (TASK-illuminated-foundations.md): a display serif for
+     headlines, Deco caps for eyebrows and calls to action, the body sans.
+     Each comes from one next/font call in [locale]/layout.tsx, so a licensed
+     face replaces a free one in one line. */
+  --font-heading: var(--font-display-face);
+  --font-display: var(--font-display-face), "Cormorant Garamond", Georgia, serif;
+  --font-caps: var(--font-caps-face), var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,6 +47,11 @@
   --color-border: var(--border);
   --color-panel: var(--panel);
   --color-panel-edge: var(--panel-edge);
+  --color-royal: var(--royal);
+  --color-sapphire: var(--sapphire);
+  --color-gold-sheen: var(--gold-sheen);
+  --color-gold-shadow: var(--gold-shadow);
+  --color-nebula: var(--nebula);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -102,56 +113,172 @@
 }
 
 .dark {
-  --background: #050505;
-  --foreground: #eeeeee;
-  --card: #0a0a0a;
-  --card-foreground: #eeeeee;
-  --popover: #0a0a0a;
-  --popover-foreground: #eeeeee;
-  --primary: #ff6a1f;
-  --primary-foreground: #050505;
-  --secondary: #0a0a0a;
-  --secondary-foreground: #eeeeee;
-  --muted: #0a0a0a;
-  /* Cool-cast, not neutral white. Every surface token here used to be plain
-     rgba(255,255,255,·) on a neutral near-black, which is why the palette read
-     thin: amber had no temperature to play against, so it landed as
-     orange-on-grey instead of warm light on a cold ground. These are the same
-     luminance, shifted blue. The accent itself is untouched — the brief pins
-     #ff6a1f, and a second hue would be the wrong answer to "colors feel
-     hollow." */
-  --muted-foreground: rgba(205, 219, 238, 0.58);
-  --accent: rgba(200, 218, 240, 0.06);
-  --accent-foreground: #eeeeee;
+  /* Illuminated: celestial night (TASK-rebrand-illuminated.md). The principle
+     the TUI palette established still holds: every surface is cool (navy,
+     royal, sapphire) and exactly one hue is warm. That hue is now gold, and
+     it is line, focus and the one filled CTA, never a large area. Nebula
+     violet is atmosphere only: never text, never a control. */
+  --background: #0b1024;
+  --foreground: #f2eadb;
+  --card: #0e1636;
+  --card-foreground: #f2eadb;
+  --popover: #0e1636;
+  --popover-foreground: #f2eadb;
+  --primary: #d9b56a;
+  --primary-foreground: #0b1024;
+  --secondary: #0e1636;
+  --secondary-foreground: #f2eadb;
+  --muted: #0e1636;
+  --muted-foreground: #a9b3cc;
+  --accent: rgba(60, 80, 125, 0.22);
+  --accent-foreground: #f2eadb;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(200, 218, 240, 0.14);
-  --input: rgba(200, 218, 240, 0.17);
-  --ring: #ff6a1f;
-  /* The terminal window: translucent enough that the moon and star field
-     stay visible through it, opaque enough that body copy over the moon's
-     glyph texture stays readable. Same translucent+blur decision as
-     TASK-homepage-glass-sections.md, applied to the window rather than to
-     individual cards. */
-  --panel: rgba(10, 14, 20, 0.5);
-  --panel-edge: rgba(180, 205, 235, 0.16);
-  /* One monospace character cell. 1:2, not square — a square grid is graph
-     paper, a 1:2 cell is what a terminal is actually made of. */
-  --cell-line: rgba(150, 178, 210, 0.055);
+  --border: rgba(60, 80, 125, 0.7);
+  --input: rgba(60, 80, 125, 0.85);
+  --ring: #f3dfa2;
+  --royal: #112250;
+  --sapphire: #3c507d;
+  --gold-sheen: #f3dfa2;
+  --gold-shadow: #8a6a2f;
+  --nebula: #5b3fa8;
+  /* A plate over the moon: translucent royal so the moon and stars read
+     through it, with the blur that keeps body copy off moving texture. */
+  --panel: rgba(17, 34, 80, 0.55);
+  --panel-edge: rgba(60, 80, 125, 0.7);
+  /* Kept until Phase 4 retires cell-grid.tsx, its last user. */
+  --cell-line: rgba(60, 80, 125, 0.12);
   --cell-w: 9px;
   --cell-h: 18px;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: #0a0a0a;
-  --sidebar-foreground: #eeeeee;
-  --sidebar-primary: #ff6a1f;
-  --sidebar-primary-foreground: #050505;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #eeeeee;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
-  --sidebar-ring: #ff6a1f;
+  --chart-1: #d9b56a;
+  --chart-2: #a9b3cc;
+  --chart-3: #3c507d;
+  --chart-4: #5b3fa8;
+  --chart-5: #f2eadb;
+  --sidebar: #0e1636;
+  --sidebar-foreground: #f2eadb;
+  --sidebar-primary: #d9b56a;
+  --sidebar-primary-foreground: #0b1024;
+  --sidebar-accent: rgba(60, 80, 125, 0.22);
+  --sidebar-accent-foreground: #f2eadb;
+  --sidebar-border: rgba(60, 80, 125, 0.7);
+  --sidebar-ring: #f3dfa2;
+}
+
+/* The one filled gold on a screen: the primary call to action. A vertical foil
+   gradient (sheen → gold → shadow), so it reads as metal rather than paint. */
+@utility gold-foil {
+  background-image: linear-gradient(180deg, var(--gold-sheen), var(--primary) 55%, var(--gold-shadow));
+  color: var(--primary-foreground);
+}
+
+/* ── Cartouche (src/components/ornament/cartouche.tsx) ─────────────────────
+   An elongated Deco plaque: a hexagon whose points are a fixed --tip wide,
+   so the angle never changes with the label's length. The engraved inner rule
+   is three stacked plates (foil, a 1px shadow line, foil again), each the same
+   hexagon inset; the focus ring sits on the unclipped outer element. */
+@layer components {
+  .cartouche {
+    --tip: 15px;
+    --h: 46px;
+    --px: 30px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--primary);
+    outline-offset: 6px;
+    isolation: isolate;
+  }
+  .cartouche[data-size="sm"] { --tip: 11px; --h: 36px; --px: 20px; }
+  .cartouche[data-size="lg"] { --tip: 18px; --h: 54px; --px: 38px; }
+  .cartouche[data-flourish] { margin-inline: 26px; }
+  .cartouche[data-size="sm"][data-flourish] { margin-inline: 20px; }
+  .cartouche:focus-visible { outline: 2px solid var(--ring); }
+
+  .cartouche-plate {
+    --hex: polygon(var(--tip) 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, var(--tip) 100%, 0 50%);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--h);
+    padding-inline: var(--px);
+    clip-path: var(--hex);
+    background: linear-gradient(180deg, var(--gold-sheen), var(--primary) 52%, var(--gold-shadow));
+    overflow: hidden;
+  }
+  /* Four stacked hexagons, each inset: rim, field, inner rule, inner field.
+     Gold: foil / foil / shadow line / foil. Line: gold / night / gold / night.
+     Every layer uses the same tip-scaled hexagon, so the double rule stays
+     parallel all the way round, points included. */
+  .cartouche-plate::before,
+  .cartouche-plate::after,
+  .cartouche-inner {
+    content: "";
+    position: absolute;
+    clip-path: polygon(calc(var(--tip) * 0.86) 0, calc(100% - var(--tip) * 0.86) 0, 100% 50%, calc(100% - var(--tip) * 0.86) 100%, calc(var(--tip) * 0.86) 100%, 0 50%);
+  }
+  .cartouche-plate::before { z-index: 0; inset: 1.2px 1.6px; background: transparent; }
+  .cartouche-plate::after { z-index: 1; inset: 4px 5.5px; background: color-mix(in oklch, var(--gold-shadow) 85%, transparent); }
+  .cartouche-inner { z-index: 2; inset: 5px 7px; background: linear-gradient(180deg, color-mix(in oklch, var(--gold-sheen) 85%, var(--primary)), var(--primary) 60%, color-mix(in oklch, var(--primary) 70%, var(--gold-shadow))); }
+
+  .cartouche-label {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--background);
+    text-shadow: 0 1px 0 color-mix(in oklch, var(--gold-sheen) 60%, transparent);
+  }
+  .cartouche[data-size="lg"] .cartouche-label { font-size: 12px; }
+  .cartouche[data-size="sm"] .cartouche-label { font-size: 10px; gap: 0.55em; }
+  .cartouche-star { color: color-mix(in oklch, var(--background) 75%, var(--gold-shadow)); transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+
+  /* the band of light that crosses the metal */
+  .cartouche-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(105deg, transparent 32%, rgba(255, 249, 228, 0.7) 47%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 249, 228, 0.7) 53%, transparent 68%);
+    transform: translateX(-110%);
+    mix-blend-mode: overlay;
+  }
+
+  /* line variant: gold hairline plaque on night */
+  .cartouche[data-variant="line"] .cartouche-plate { background: var(--primary); }
+  .cartouche[data-variant="line"] .cartouche-plate::before { background: color-mix(in oklch, var(--background) 86%, var(--royal)); }
+  .cartouche[data-variant="line"] .cartouche-plate::after { background: color-mix(in oklch, var(--primary) 55%, transparent); }
+  .cartouche[data-variant="line"] .cartouche-inner { background: color-mix(in oklch, var(--background) 86%, var(--royal)); }
+  .cartouche[data-variant="line"] .cartouche-label { color: var(--primary); text-shadow: none; }
+  .cartouche[data-variant="line"] .cartouche-star { color: var(--primary); }
+  .cartouche[data-variant="line"] .cartouche-sheen { background: linear-gradient(105deg, transparent 35%, color-mix(in oklch, var(--primary) 30%, transparent) 50%, transparent 65%); mix-blend-mode: normal; }
+
+  .cartouche-flourish {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 32px;
+    color: var(--primary);
+    transition: transform 0.6s cubic-bezier(.2,.7,.2,1), opacity 0.6s;
+    opacity: 0.85;
+  }
+  .cartouche[data-size="sm"] .cartouche-flourish { width: 30px; height: 24px; }
+  .cartouche-flourish[data-side="left"] { right: calc(100% - 4px); transform: translateY(-50%); }
+  .cartouche-flourish[data-side="right"] { left: calc(100% - 4px); transform: translateY(-50%) scaleX(-1); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cartouche-sheen { transition: transform 0.9s cubic-bezier(.3,.6,.2,1); }
+    .cartouche:hover .cartouche-sheen,
+    .cartouche:focus-visible .cartouche-sheen { transform: translateX(110%); }
+    .cartouche:hover .cartouche-star { transform: rotate(90deg) scale(1.25); }
+    .cartouche:hover .cartouche-flourish[data-side="left"] { transform: translate(-4px, -50%); opacity: 1; }
+    .cartouche:hover .cartouche-flourish[data-side="right"] { transform: translate(4px, -50%) scaleX(-1); opacity: 1; }
+    .cartouche:active .cartouche-plate { filter: brightness(0.94); }
+  }
 }
 
 @layer base {
@@ -161,14 +288,32 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Navy is never flat (refs rule 4): a still nebula wash and paper grain on
+     their own fixed layer. Not background-attachment: fixed on body, which
+     made Chromium repaint the whole ground every scroll frame (60 → 50.9fps
+     median under 4x throttle); a fixed element is composited once. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(55% 45% at 88% 8%, rgba(91, 63, 168, 0.22), transparent 70%),
+      radial-gradient(60% 50% at 6% 96%, rgba(17, 34, 80, 0.9), transparent 70%);
+  }
   html {
     @apply font-sans;
+    /* Commissioner's flare axis: stroke ends open into small wedges, a quiet
+       Nouveau echo inside running text. Faces without the axis ignore it. */
+    font-variation-settings: "FLAR" 70;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
   ::selection {
-    background: rgba(255, 106, 31, 0.85);
-    color: #050505;
+    background: rgba(217, 181, 106, 0.9);
+    color: #0b1024;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

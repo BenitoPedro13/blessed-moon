@@ -25,7 +25,8 @@ const MOON_OPTIONS: AsciiObjectOptions = {
   src: "/models/moon.glb",
   cellSize: 6,
   colored: false,
-  color: "#c9c7c0",
+  // Stopgap gold-parchment tint until the Phase 2 bake-off (TASK-moon-bake-off.md) decides the moon.
+  color: "#e6cf98",
   // Lower edgeContrast (was 2.4) so the crater/regolith shading
   // itself drives glyph choice instead of the algorithm snapping
   // almost everything to edge-tracing glyphs and flattening the
