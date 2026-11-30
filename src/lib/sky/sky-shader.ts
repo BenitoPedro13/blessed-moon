@@ -6,7 +6,7 @@
  *   uNight  the sky with the clouds removed, gold leaf laid on
  *   uCloud  the cloud paint with the gold painted out, extended past the edge
  *   uMasks  R silhouette · G gold leaf · B wide soft silhouette
- *   uMoon   the painted moon disc (A: the disc)
+ *   uMoon   the painted moon, the disc exactly filling the texture (opaque)
  */
 
 /** Image aspect of the painting (4096 × 2286). */
@@ -122,7 +122,42 @@ void main() {
 
   vec4 still = texture(uMasks, uv);
   float gold = still.g;
-  vec3 col = mix(texture(uNight, uv).rgb, paint, cloudA * (1.0 - gold));
+  vec3 night = texture(uNight, uv).rgb;
+  vec3 sky = night;
+
+  // the painted moon, behind the clouds and the gold: lit by a terminator at the same geometry as the crest's
+  // phases (lit limb on the right), broken by the paint's own value
+  vec2 m = (p - uMoonBox.xy) / uMoonBox.z;
+  float md = length(m);
+  float lit = uMoonBox.w;
+  sky += vec3(0.95, 0.88, 0.7) * 0.09 * lit * lit * exp(-max(md - 1.0, 0.0) * 7.0) * step(1.0, md);
+  if (md < 1.0) {
+    vec2 muv = m * 0.5 + 0.5;
+    vec3 tex = texture(uMoon, muv).rgb;
+    // the terminator follows the relief broadly (the paint's value, blurred by a
+    // coarse mip), never pixel by pixel; its softness is a few device pixels
+    float relief = dot(textureLod(uMoon, muv, 4.0).rgb, vec3(0.3, 0.59, 0.11));
+    float xt = (1.0 - 2.0 * lit) * sqrt(max(0.0, 1.0 - m.y * m.y));
+    float edgeIn = m.x - xt + (relief - 0.6) * 0.06;
+    float soft = 0.018 + 2.5 / uMoonBox.z;
+    float on = smoothstep(-soft, soft, edgeIn);
+    float shade = 0.82 + 0.18 * smoothstep(0.0, 0.45, edgeIn);
+    float gilt = clamp((tex.r - tex.b - 0.22) * 6.0, 0.0, 1.0); // the gold leaf, not the cream paint
+    // the dark side: night, with only the gilt (rim, crater edges) faintly
+    // catching earthshine, like the outlined phases on the moth card
+    vec3 dark = tex * 0.075 + vec3(0.012, 0.02, 0.055); // a little earthshine
+    dark = mix(dark, tex * 0.4, gilt * 0.45);
+    vec3 moon = mix(dark, tex * shade, on);
+    // the disc cut here, antialiased over one device pixel at any size
+    float disc = clamp((1.0 - md) * uMoonBox.z, 0.0, 1.0);
+    sky = mix(sky, moon, disc);
+  }
+
+  // the clouds flow over it; the gold leaf of the cloud banks (near a cloud: still.b, the soft field)
+  // stays over the moon; the painted star specks in the open sky do not
+  float leaf = gold * smoothstep(0.08, 0.35, still.b);
+  vec3 col = mix(sky, paint, cloudA * (1.0 - gold));
+  col = mix(col, night, leaf);
 
   // the lamp swung past the gold leaf, one bank at a time
   float sL = uv.x / 0.56 + uv.y * 0.22;
@@ -130,28 +165,6 @@ void main() {
   float sideR = smoothstep(0.45, 0.55, uv.x);
   float light = mix(lamp(sL, uGlint.x), lamp(sR, uGlint.y), sideR);
   col += vec3(1.0, 0.95, 0.82) * light * gold * 0.6;
-
-  // the painted moon: lit by a terminator at the same geometry as the crest's
-  // phases (lit limb on the right), broken by the paint's own value
-  vec2 m = (p - uMoonBox.xy) / uMoonBox.z;
-  float md = length(m);
-  float lit = uMoonBox.w;
-  col += vec3(0.95, 0.88, 0.7) * 0.09 * lit * lit * exp(-max(md - 1.0, 0.0) * 7.0) * step(1.0, md);
-  if (md < 1.0) {
-    vec4 tex = texture(uMoon, m * 0.5 + 0.5);
-    float lum = dot(tex.rgb, vec3(0.3, 0.59, 0.11));
-    float xt = (1.0 - 2.0 * lit) * sqrt(max(0.0, 1.0 - m.y * m.y));
-    float edgeIn = m.x - xt + (lum - 0.62) * 0.09 + (noise(m * 9.0) - 0.5) * 0.05;
-    float on = smoothstep(-0.035, 0.05, edgeIn);
-    float shade = 0.8 + 0.2 * smoothstep(0.0, 0.4, edgeIn);
-    float gilt = clamp((tex.r - tex.b - 0.22) * 6.0, 0.0, 1.0); // the gold leaf, not the cream paint
-    // the dark side: night, with only the gilt (rim, crater edges) faintly
-    // catching earthshine, like the outlined phases on the moth card
-    vec3 dark = tex.rgb * 0.05 + vec3(0.01, 0.016, 0.045);
-    dark = mix(dark, tex.rgb * 0.4, gilt * 0.45);
-    vec3 moon = mix(dark, tex.rgb * shade, on);
-    col = mix(col, moon, tex.a);
-  }
 
   outColor = vec4(col, 1.0);
 }

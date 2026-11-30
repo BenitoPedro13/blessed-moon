@@ -435,7 +435,7 @@
     opacity: clamp(0, var(--a, 4), 1);
     transition: opacity var(--tick) linear;
     /* a window in the night for the sky moon (no text ever sits there) */
-    mask-image: radial-gradient(circle at calc(var(--moon-x) - var(--pane-x)) calc(var(--moon-y) - var(--nav-h) - 1rem), transparent calc(var(--moon-r) * 1.08), black calc(var(--moon-r) * 1.9));
+    mask-image: radial-gradient(circle at calc(var(--moon-x) + var(--moon-dx, 0px) - var(--pane-x)) calc(var(--moon-y) + var(--moon-dy, 0px) - var(--nav-h) - 1rem), transparent calc(var(--moon-r) * 1.08), black calc(var(--moon-r) * 1.9));
   }
   @media (width >= 40rem) { .stage-pane { --pane-x: 1.5rem; } }
   .frame-rule-x, .frame-rule-y { transition: transform var(--tick) var(--ease-machine); }
@@ -581,8 +581,9 @@
      the still moon are the first paint and the fallback; SkyCanvas fades in
      over them once it has drawn, and they are then retired (visibility, so
      they stop costing a composited layer). */
-  /* the moon: the one place its size and place are defined (SkyCanvas
-     measures .sky-moon-box; the stage pane opens a window around it) */
+  /* the moon: the one place its size and base place are defined (SkyCanvas
+     measures .sky-moon-box; the stage pane and the star field open a window
+     around it). SkyCanvas adds --moon-dx/--moon-dy as it rises and drifts. */
   :root {
     --moon-r: clamp(1.75rem, min(9.5vh, 7vw), 6.5rem);
     --moon-x: 83vw;
@@ -600,7 +601,7 @@
   }
   /* the star field is a page layer above the ground: it must not shine through the disc */
   [data-slot="stars-background"] {
-    mask-image: radial-gradient(circle at var(--moon-x) var(--moon-y), transparent calc(var(--moon-r) * 1.02), black calc(var(--moon-r) * 1.1));
+    mask-image: radial-gradient(circle at calc(var(--moon-x) + var(--moon-dx, 0px)) calc(var(--moon-y) + var(--moon-dy, 0px)), transparent calc(var(--moon-r) * 1.02), black calc(var(--moon-r) * 1.1));
   }
   .sky-canvas { opacity: 0; transition: opacity 0.7s linear; }
   .sky-painting, .sky-moon-still { transition: visibility 0s linear 0.7s; }

@@ -129,8 +129,10 @@ dependency.
   gold and soft field as RGB: an RGBA pipeline premultiplies and destroys the colour under
   zero alpha, which is exactly what the flow reveals. `--moon-r/x/y` (`globals.css`) define the
   moon for the CSS fallback, the canvas (it measures `.sky-moon-box`), the stage pane's window
-  and the star field's mask; change them there, never in one consumer. The moon's phase is set
-  at a boundary, never per frame.
+  and the star field's mask; change them there, never in one consumer. Its travel (it rises as it
+  waxes, and drifts) is `--moon-dx/--moon-dy`, written only by SkyCanvas and only when it moved
+  ≥ 0.5 px; consumers add it, never compute their own. The moon's phase is set at a boundary,
+  never per frame.
 - **After keyframe 2 the moon is parked, not choreographed.** (ASCII moon, being retired.) From `AMBIENT_START` it holds
   one corner, one scale and one rotation, and only its ambient float moves (which also lets the
   worker drop to its 30fps settled cadence). Per-section camera moves competed with the

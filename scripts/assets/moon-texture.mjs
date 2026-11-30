@@ -3,7 +3,7 @@
 //
 //   node scripts/assets/moon-texture.mjs <moon.png>
 //
-// Writes public/art/sky/moon.webp (1024², RGBA: A is the disc, antialiased)
+// Writes public/art/sky/moon.avif (1024², opaque: SkyCanvas cuts the disc itself)
 // and moon-still.webp (512², the same disc for the CSS fallback).
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -33,8 +33,9 @@ const r = Math.min(x1 - x0, y1 - y0) / 2 - 2;
 const side = Math.round(r * 2);
 const crop = { left: Math.round(cx - r), top: Math.round(cy - r), width: side, height: side };
 
+// 1024 is ~2.5× the largest the disc is ever drawn (r 6.5rem at DPR 2)
 const SIZE = 1024;
-const disc = await sharp(SRC).removeAlpha().extract(crop).resize(SIZE, SIZE).raw().toBuffer();
+const disc = await sharp(SRC).removeAlpha().extract(crop).resize(SIZE, SIZE, { kernel: "lanczos3" }).raw().toBuffer();
 const rgba = Buffer.alloc(SIZE * SIZE * 4);
 const R = SIZE / 2;
 for (let y = 0; y < SIZE; y++) {
@@ -46,6 +47,8 @@ for (let y = 0; y < SIZE; y++) {
   }
 }
 const img = () => sharp(rgba, { raw: { width: SIZE, height: SIZE, channels: 4 } });
-await img().webp({ quality: 88, alphaQuality: 95, effort: 6 }).toFile("public/art/sky/moon.webp");
+// the GPU texture is opaque: the disc is exactly the texture, so the shader cuts it
+// analytically (antialiased at device resolution) and AVIF needs no alpha plane
+await sharp(disc, { raw: { width: SIZE, height: SIZE, channels: 3 } }).avif({ quality: 80, effort: 6 }).toFile("public/art/sky/moon.avif");
 await img().resize(512).webp({ quality: 86, alphaQuality: 95, effort: 6 }).toFile("public/art/sky/moon-still.webp");
 console.log("moon disc", { cx, cy, r, crop });

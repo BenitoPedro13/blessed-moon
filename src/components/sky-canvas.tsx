@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { subscribeFrame } from "@/components/frame-loop";
-import { moonTarget } from "@/lib/sky/moon-phase";
+import { MOON_HERO, moonTarget } from "@/lib/sky/moon-phase";
 import { easeEscapement, easeMachine, FRAG, SKY_ASPECT, VERT, VORTICES } from "@/lib/sky/sky-shader";
 
 /** Canvas resolution cap: a Retina screen gets its full 2× (at 1.5 the moon and
@@ -14,6 +14,27 @@ const SETTLED_MS = 1000 / 30;
 /** A phase change plays as this many escapement ticks of `--tick` each (globals.css). */
 const TICKS = 3;
 const TICK_MS = 420;
+/**
+ * Where the moon is, as an offset (fractions of the viewport) from its base in
+ * `--moon-*`: it rises as it waxes, so the Overture's crescent sits lower and
+ * further right and the full moon at the base, the path kept in the top-right
+ * quadrant where no chapter puts text (TASK-moon-bake-off.md, second pass).
+ */
+const RISE = { x: 0.055, y: 0.09 };
+/** And it drifts: two slow, incommensurate sines (seconds, viewport fractions). */
+const DRIFT = { px: 71, py: 53, x: 0.012, y: 0.01 };
+
+function moonOffset(lit: number, seconds: number, still: boolean, w: number, h: number) {
+  const down = 1 - Math.min(1, Math.max(0, (lit - MOON_HERO) / (1 - MOON_HERO)));
+  let x = down * RISE.x * w;
+  let y = down ** 1.3 * RISE.y * h;
+  if (!still) {
+    x += Math.sin((seconds / DRIFT.px) * Math.PI * 2) * DRIFT.x * w;
+    y += Math.sin((seconds / DRIFT.py) * Math.PI * 2 + 1) * DRIFT.y * h;
+  }
+  return { x, y };
+}
+
 /** The lamp: one pass per cycle, travelling for 14% of it (as the CSS first cut did). */
 const LAMPS = [
   { period: 11, delay: 2.5 },
@@ -82,7 +103,7 @@ export function SkyCanvas() {
       bitmap(`/art/sky/night-${tier}.avif`),
       bitmap(`/art/sky/cloud-${tier}.avif`),
       bitmap("/art/sky/masks.avif"),
-      bitmap("/art/sky/moon.webp"),
+      bitmap("/art/sky/moon.avif"),
     ])
       .then((images) => {
         if (disposed) return images.forEach((b) => b.close());
@@ -128,6 +149,9 @@ export function SkyCanvas() {
         let playing = { version: moonTarget().version, start: -1 };
         let lastDraw = -Infinity;
         let dirty = true;
+        // the offset last written to --moon-dx/--moon-dy (the pane's window and the stars' mask follow it)
+        const written = { x: NaN, y: NaN };
+        const root = document.documentElement;
 
         ready = true;
         unsubscribe = subscribeFrame({
@@ -183,7 +207,14 @@ export function SkyCanvas() {
             gl.uniform1f(loc.time, still ? 0 : seconds);
             gl.uniform1f(loc.flow, still ? 0 : 1);
             gl.uniform2f(loc.glint, still ? -1 : lampAt(seconds, LAMPS[0]), still ? -1 : lampAt(seconds, LAMPS[1]));
-            gl.uniform4f(loc.moon, moonBox.x * dpr, moonBox.y * dpr, moonBox.r * dpr, shown);
+            const off = moonOffset(shown, seconds, still, size.w, size.h);
+            if (!(Math.abs(off.x - written.x) < 0.5 && Math.abs(off.y - written.y) < 0.5)) {
+              written.x = off.x;
+              written.y = off.y;
+              root.style.setProperty("--moon-dx", `${off.x.toFixed(1)}px`);
+              root.style.setProperty("--moon-dy", `${off.y.toFixed(1)}px`);
+            }
+            gl.uniform4f(loc.moon, (moonBox.x + off.x) * dpr, (moonBox.y + off.y) * dpr, moonBox.r * dpr, shown);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
             if (ground.dataset.sky !== "gl") ground.dataset.sky = "gl";
           },
@@ -199,6 +230,8 @@ export function SkyCanvas() {
       e.preventDefault();
       unsubscribe();
       ground.dataset.sky = "css";
+      document.documentElement.style.removeProperty("--moon-dx");
+      document.documentElement.style.removeProperty("--moon-dy");
     };
     canvas.addEventListener("webglcontextlost", lost);
     return () => {
@@ -207,6 +240,8 @@ export function SkyCanvas() {
       canvas.removeEventListener("webglcontextlost", lost);
       if (ready) gl.getExtension("WEBGL_lose_context")?.loseContext();
       ground.dataset.sky = "css";
+      document.documentElement.style.removeProperty("--moon-dx");
+      document.documentElement.style.removeProperty("--moon-dy");
     };
   }, []);
 

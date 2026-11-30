@@ -76,6 +76,26 @@ same art as the sky, and the waxing has to happen in the sky, not only on the cr
 | `docs/tasks/TASK-illustration-pipeline.md` | edit | provenance |
 | `CLAUDE.md` | edit | moon rules: painted, WebGL ground; worker rules apply to the retained ASCII code only |
 
+## Second pass (30 Nov 2026, Benito: "ainda está um cado pixelada", "poderia ir se movendo no céu")
+
+- **Sharper:** the moon texture at the master's native disc (~1760 px, no
+  resample) instead of 1024; the terminator broken less by the paint's value and
+  smoothed over a device-pixel width, so it no longer stair-steps.
+- **It travels:** the moon rises as it waxes. Its place is a function of the lit
+  fraction it is showing, so it moves on the same three escapement ticks as the
+  phase and needs no new API: the Overture's thin crescent sits lower and further
+  right, the full moon (Commission, every other page) at the `--moon-*` base.
+  The path stays in the top-right quadrant, where no chapter puts text. On top of
+  that a slow ambient drift (two incommensurate sines, ~±1.2vw/±1vh, about a
+  minute each), off under reduced motion.
+- **Behind the clouds:** the moon is drawn into the sky before the cloud paint
+  and the banks' gold leaf, so as it rises it passes behind them (the painted
+  star specks in the open sky are not leaf and stay behind the moon).
+- **Everything follows:** SkyCanvas writes `--moon-dx/--moon-dy` (px) on the root
+  only when the offset moved ≥ 0.5 px — about once a second while drifting, every
+  frame only during a tick — and the stage pane's window and the star field's mask
+  add them to `--moon-x/--moon-y`.
+
 ## Status
 
 - [x] Painting generated (2 candidates, 130 credits); chosen: the one with gold crater rims
@@ -84,7 +104,8 @@ same art as the sky, and the waxing has to happen in the sky, not only on the cr
       window around the disc)
 - [x] Review at DPR 2: the star field no longer shines through the disc; the dark
       side is night with only the gilt catching earthshine
-- [ ] Benito (30 Nov): still a little pixelated, and it should travel across the sky
-      — next pass
+- [x] Second pass (Benito, 30 Nov: "um cado pixelada", "ir se movendo no céu"):
+      opaque 1024 AVIF cut analytically at device resolution, a smooth terminator,
+      rise-with-phase + slow drift, behind the cloud banks
 - The layout stops mounting `AsciiCanvas` in Benito's own uncommitted change; it is
   left to him to commit.
