@@ -281,7 +281,7 @@ executed weakly."*
   for your brand." · "I build it to load fast, work for everyone, and stay yours to edit." ·
   "No hand-off between the person who imagines it and the person who builds it." (PT pending.)
 
-## Third pass, proposed: one stage, living illustrations (Benito, 30 Nov 2026), awaiting go-ahead
+## Third pass: one stage, living illustrations (Benito, 30 Nov 2026), stage and card loops built; sky and emblems next
 
 Benito: *"what if instead of scrolling through the sections everything would just convert from one
 state to the next as a stage … the illustrations should be alive, they are still."*
@@ -317,3 +317,25 @@ the plate (frame, crest, foot train) never leaves; only its contents are swapped
 - **Emblems articulated**: the engravings vectorised (or redrawn) so parts move: the sun-eye's
   rays turn, the quill writes a stroke, the stage curtain sways, the orrery gears mesh with the
   foot train, the hand's compass opens.
+
+### Built (30 Nov 2026)
+
+- `HomeStage` replaces the six `Chapter` pins (`chapter.tsx` removed). One pin of
+  `n + 1` viewports; per-layer `--u` / `--a` in CSS; the plate assembles once with chapter I;
+  `--st` drives the crest carriage (one path per station, lit when it is on stage) and turns
+  the foot train two teeth per chapter. Inactive layers are `inert` and struck
+  (`opacity` off `--a`). Anchors and `data-ascii-keyframe` markers sit in the tall wrapper at
+  each segment's 32%; a hash arriving before the pin engages is re-scrolled to its marker.
+  Flow first: stacked framed sections until measured to fit; 390×844 stays in flow.
+- Tarot windows play the live site: `plate.mp4` loops (360×442, H.264, 3–5 s, crossfaded
+  so they loop without a seam; Lunares 557 KB, the others 56–71 KB), recorded with Playwright
+  and cut with ffmpeg. `PlateVideo` plays only on screen, on stage, tab visible, no reduced
+  motion; `preload="none"`; the still plate shows until the first frame.
+- MOS: the loop and the poster are the RIO lettering being sprayed, not Raios's character
+  (Benito does not want the character as MOS's cover; he will choose the final one).
+- PT for all homepage copy added (flagged for Benito's review). `/system` gains a stage-parts
+  panel (PlateFrame, PhaseRule, Versal, the four TarotPlate shapes, ArchPanel).
+
+Still to do: shared-element handoffs between chapters (cards → arches → moons → ring);
+the living painted sky (cloud layers, gold-leaf light: Magnific, credits first); articulated
+emblems; then `pnpm run profile` and the long scroll check before merge.

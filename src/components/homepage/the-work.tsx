@@ -12,7 +12,8 @@ import { STUDIO_PROJECTS } from "@/lib/studio-data";
 /** The four art-led plates, in copy.md's order. Each card is its own: the
  * window shape, a wash from the project's world, a glyph by the numeral, and
  * a portrait capture of the live site (`plate.webp`, taken for the arch rather
- * than cropped from a landscape cover). `material` is new copy. */
+ * than cropped from a landscape cover), which plays as a short loop of the
+ * site while the card is on stage (`plate.mp4`). `material` is new copy. */
 const PLATES: { slug: string; numeral: string; material: string; shape: TarotWindow; tint: string; glyph: TarotGlyph; position: string }[] = [
   { slug: "lunares", numeral: "I", material: "paint", shape: "round", tint: "#5a3d8f", glyph: "crescent", position: "50% 62%" },
   { slug: "desmolde", numeral: "II", material: "paper & tear", shape: "pointed", tint: "#8f2a22", glyph: "tear", position: "50% 50%" },
@@ -78,7 +79,7 @@ export function TheWork() {
                       shape={plate.shape}
                       tint={plate.tint}
                       glyph={plate.glyph}
-                      image={{ src: `/projects/${plate.slug}/plate.webp`, position: plate.position, sizes: "(min-width: 1024px) 250px, 45vw" }}
+                      image={{ src: `/projects/${plate.slug}/plate.webp`, video: `/projects/${plate.slug}/plate.mp4`, position: plate.position, sizes: "(min-width: 1024px) 250px, 45vw" }}
                       className="w-[min(42vw,14rem)] lg:w-[clamp(13rem,16.4vw,15.25rem)]"
                     />
                     <div aria-hidden="true" className="tarot-sheen pointer-events-none absolute" style={{ inset: "1.74% 2.67%" }} />

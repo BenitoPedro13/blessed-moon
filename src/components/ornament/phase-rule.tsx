@@ -29,14 +29,12 @@ const RACK = (() => {
  * rides it. Down the homepage the carriage walks right and fills: the waxing
  * motif, legible on every plate.
  *
- * Inside a chapter the carriage arrives mechanically: it starts on the
- * previous station showing the previous phase and steps along the rack as
- * the plate assembles (`--carry`, 1 → 0, set in globals.css off the chapter's
- * assembly step). Without it (no JS, flow, reduced motion) it simply sits on
- * its station. `current` is a station index.
+ * On the homepage stage the carriage is driven: it reads `--st` (the station
+ * on stage, set in globals.css off the pin's progress), steps along the rack
+ * to it, and shows that station's phase. Without it (no JS, flow, reduced
+ * motion, elsewhere) it sits on `current`. `current` is a station index.
  */
 export function PhaseRule({ current, className = "w-72" }: { current: number; className?: string }) {
-  const prev = Math.max(0, current - 1);
   return (
     <svg viewBox="0 0 320 40" aria-hidden="true" className={`overflow-visible text-primary ${className}`} fill="none" stroke="currentColor">
       <path d={`M2 20H318`} strokeWidth="0.6" />
@@ -49,14 +47,13 @@ export function PhaseRule({ current, className = "w-72" }: { current: number; cl
           {lit > 0 && <path d={litPath(lit, 5)} fill="currentColor" stroke="none" opacity={i < current ? 0.75 : 0.4} />}
         </g>
       ))}
-      <g transform={`translate(${X0 + GAP * current} 20)`}>
-        <g className="rack-carriage" style={{ "--gap": `${(current - prev) * GAP}px` } as CSSProperties}>
+      <g transform={`translate(${X0} 20)`}>
+        <g className="rack-carriage" style={{ "--st0": current, "--gap": `${GAP}px` } as CSSProperties}>
           <circle r="15.5" className="fill-background" strokeWidth="0.6" />
           <circle r="11" className="fill-background" strokeWidth="0.9" />
           {/* the pawl that rides the rack */}
           <path d="M-3.2 15.5 0 19.5 3.2 15.5" strokeWidth="0.8" strokeLinejoin="round" />
-          {PHASE_STATIONS[prev] > 0 && <path className="rack-lit-prev" d={litPath(PHASE_STATIONS[prev], 11)} fill="currentColor" stroke="none" />}
-          <path className="rack-lit-cur" d={litPath(PHASE_STATIONS[current], 11)} fill="currentColor" stroke="none" />
+          {PHASE_STATIONS.map((lit, i) => lit > 0 && <path key={i} className="rack-lit" style={{ "--ri": i } as CSSProperties} d={litPath(lit, 11)} fill="currentColor" stroke="none" />)}
         </g>
       </g>
     </svg>

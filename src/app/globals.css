@@ -382,34 +382,40 @@
   }
 }
 
-/* ── Chapter plates: assembled like a machine (TASK-illuminated-homepage-chapters.md) ──
-   Everything here is keyed off the --stage-progress the ScrollStage already
-   writes: no rAF, no JS per frame. The progress is quantized into an assembly
-   step --a (0 shut … 4 whole), so each property changes only when the
-   progress crosses a tooth, and its transition plays once per step. Every
-   moving part falls back to "assembled" when --a is unset (no JS, flow mode,
-   reduced motion). */
+/* ── The homepage stage: one plate, assembled like a machine (TASK-illuminated-homepage-chapters.md) ──
+   Everything here is keyed off the --stage-progress HomeStage writes: no rAF
+   of its own, no JS per frame. Each chapter layer owns one segment of the pin
+   (--u, 0 → 1 across it) and quantizes it into an assembly step --a (0 shut …
+   4 whole), so each property changes only when the progress crosses a tooth,
+   and its transition plays once per step. Every moving part falls back to
+   "assembled" when --a is unset (flow mode: no JS, reduced motion, a chapter
+   too tall for the screen). */
 @layer components {
-  .chapter-anchor { top: calc(0.3 * (var(--h) * var(--stage-pace, 1) - 1) * 100dvh + 5rem); }
-  [data-chapter]:has([data-scroll-stage="flow"]) .chapter-anchor { top: 0; }
-
-  /* base = whole: no dial until armed, never in flow mode */
+  /* base = whole: no dial outside the pinned stage */
   .chapter-dial { display: none; }
 
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage {
-    /* assembled in 4 steps over the first 20% of the pin, taken apart in 4 over the last ~17% */
-    --a-in: min(4, round(down, var(--stage-progress, 0) * 20, 1));
-    --a-out: min(4, round(up, (1 - var(--stage-progress, 0)) * 24, 1));
+  [data-home-stage="pinned"] .stage-root {
+    /* the plate itself assembles once, with chapter I, and then stays */
+    --a: clamp(0, round(down, var(--stage-progress, 0) * var(--n) * 22, 1), 4);
+    /* the station on stage: chapter k is station k + 1 */
+    --st: calc(1 + clamp(0, round(down, var(--stage-progress, 0) * var(--n), 1), var(--n) - 1));
+  }
+  [data-home-stage="pinned"] .stage-layer {
+    --u: calc(var(--stage-progress, 0) * var(--n) - var(--k));
+    /* assembled in 4 steps over the first ~18% of its segment, taken apart over the last ~18% */
+    --a-in: clamp(0, round(down, var(--u) * 22, 1), 4);
+    --a-out: clamp(0, round(up, (1 - var(--u)) * 22, 1), 4);
     --a: min(var(--a-in), var(--a-out));
   }
-  [data-assembly="armed"][data-close="false"] [data-scroll-stage="pinned"] .chapter-stage { --a: var(--a-in); }
+  /* the set (frames, rings, anything that isn't a part) is struck with the chapter */
+  [data-home-stage="pinned"] .stage-layer { opacity: clamp(0, var(--a), 1); transition: opacity var(--tick) linear; }
+  /* the last chapter assembles and stays, into the footer */
+  [data-home-stage="pinned"] .stage-layer[data-last] { --a: var(--a-in); }
   /* a keyboard user never focuses a hidden link (WCAG 2.4.11) */
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage:focus-within { --a: 4; }
-  /* the crest carriage: on the previous station at 0, half-way at 1, home from 2 */
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage { --carry: calc(clamp(0, 2 - var(--a), 2) / 2); }
+  [data-home-stage="pinned"] .stage-layer:focus-within { --a: 4; }
 
-  /* 0–1: the shut dial; its gear turns on step 1, then the dial sinks away */
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-dial {
+  /* 0–1: the shut dial at the very start; its gear turns on step 1, then it sinks away */
+  [data-home-stage="pinned"] .chapter-dial {
     display: flex;
     --off: clamp(0, var(--a) - 1, 1);
     opacity: calc(1 - var(--off));
@@ -424,7 +430,7 @@
   }
 
   /* 1: the night pane, the rules running out from the crest and the foot, the latches */
-  .chapter-veil { opacity: clamp(0, var(--a, 4), 1); transition: opacity var(--tick) linear; }
+  .stage-pane { opacity: clamp(0, var(--a, 4), 1); transition: opacity var(--tick) linear; }
   .frame-rule-x, .frame-rule-y { transition: transform var(--tick) var(--ease-machine); }
   .frame-rule-x { transform: scaleX(clamp(0, var(--a, 4), 1)); }
   .frame-rule-y { transform: scaleY(clamp(0, var(--a, 4), 1)); transition-delay: 70ms; }
@@ -438,34 +444,39 @@
   }
   .frame-twinkle { opacity: calc(clamp(0, var(--a, 4) - 1, 1) * 0.85); transition: opacity var(--tick) linear; }
 
-  /* the crest: the carriage steps along the rack, and its moon changes phase on arrival */
+  /* the crest: the carriage steps along the rack to the station on stage, and
+     shows that station's phase (one path per station, lit when it is --st) */
   .rack-carriage {
-    transform: translateX(calc(var(--carry, 0) * var(--gap, 0px) * -1));
+    transform: translateX(calc(var(--st, var(--st0)) * var(--gap, 0px)));
     transition: transform var(--tick) var(--ease-escapement);
   }
-  .rack-lit-prev { opacity: round(up, var(--carry, 0), 1); transition: opacity 0.12s linear; }
-  .rack-lit-cur { opacity: calc(1 - round(up, var(--carry, 0), 1)); transition: opacity 0.12s linear; }
+  .rack-lit {
+    --d: calc(var(--st, var(--st0)) - var(--ri));
+    opacity: clamp(0, 1 - var(--d) * var(--d), 1);
+    transition: opacity 0.12s linear 0.2s;
+  }
 
-  /* the foot: gear and pinions, one tooth per step (12 : 7, so the pinions turn 12/7 as far) */
+  /* the foot: gear and pinions, one tooth per step (12 : 7, so the pinions
+     turn 12/7 as far); on the stage they also turn a tooth per chapter */
   .train-gear, .train-pinion, .train-idle-gear, .train-idle-pinion { transform-box: fill-box; transform-origin: center; }
-  .train-gear { transform: rotate(calc(var(--a, 4) * 30deg)); transition: transform var(--tick) var(--ease-escapement); }
-  .train-pinion { transform: rotate(calc(var(--a, 4) * -51.4286deg)); transition: transform var(--tick) var(--ease-escapement); }
+  .train-gear { transform: rotate(calc((var(--a, 4) + var(--st, 0) * 2) * 30deg)); transition: transform var(--tick) var(--ease-escapement); }
+  .train-pinion { transform: rotate(calc((var(--a, 4) + var(--st, 0) * 2) * -51.4286deg)); transition: transform var(--tick) var(--ease-escapement); }
 
   /* 2–4: heading, body, foot. Body items stagger one tooth (70ms) apart by --i. */
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage [data-part] {
+  [data-home-stage="pinned"] [data-part] {
     opacity: var(--on);
     transition: opacity var(--tick) var(--ease-machine), transform var(--tick) var(--ease-escapement);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage [data-part="head"] {
+  [data-home-stage="pinned"] [data-part="head"] {
     --on: clamp(0, var(--a) - 1, 1);
     transform: translateY(calc((1 - var(--on)) * -1.75rem));
   }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage [data-part="body"] {
+  [data-home-stage="pinned"] [data-part="body"] {
     --on: clamp(0, var(--a) - 2, 1);
     transform: translateY(calc((1 - var(--on)) * 2.25rem));
   }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .chapter-stage [data-part="foot"] {
+  [data-home-stage="pinned"] [data-part="foot"] {
     --on: clamp(0, var(--a) - 3, 1);
     transform: translateY(calc((1 - var(--on)) * 0.9rem));
   }
@@ -497,12 +508,13 @@
   /* Process: the four moons light one per step once the plate is whole (base: all lit) */
   .process-wheel { transform-box: fill-box; transform-origin: center; transition: transform var(--tick) var(--ease-escapement); }
   .process-lit { transition: opacity var(--tick) var(--ease-machine); }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .process-step {
-    --s: round(down, (var(--stage-progress, 0) - 0.22) / 0.1, 1);
+  /* --k here is the step's own index; the layer's segment position is --u */
+  [data-home-stage="pinned"] .process-step {
+    --s: round(down, (var(--u) - 0.2) / 0.11, 1);
     --lit: clamp(0, var(--s) - var(--k), 1);
   }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .process-lit { opacity: calc(0.16 + var(--lit) * 0.84); }
-  [data-assembly="armed"] [data-scroll-stage="pinned"] .process-wheel { transform: rotate(calc(var(--lit) * 11.25deg)); }
+  [data-home-stage="pinned"] .process-lit { opacity: calc(0.16 + var(--lit) * 0.84); }
+  [data-home-stage="pinned"] .process-wheel { transform: rotate(calc(var(--lit) * 11.25deg)); }
 
   /* Tarot spread: fanned on an arc; a card under the pointer tilts toward it,
      catches a gold sheen where the pointer is, and is drawn out of the fan. */
@@ -559,7 +571,7 @@
   .ledger-row:focus-within .ledger-leader { border-color: color-mix(in oklch, var(--primary) 85%, transparent); }
 
   @media (prefers-reduced-motion: reduce) {
-    .chapter-dial, .chapter-dial-gear, .chapter-veil, .frame-rule-x, .frame-rule-y, .frame-latch, .frame-twinkle,
+    .chapter-dial, .chapter-dial-gear, .stage-pane, .frame-rule-x, .frame-rule-y, .frame-latch, .frame-twinkle,
     .rack-carriage, .train-gear, .train-pinion, .process-lit, .process-wheel, .tarot-fan, .tarot-tilt, .arch-panel,
     .arch-emblem, .ledger-pawl { transition: none !important; }
     .tarot-tilt { transform: none !important; }

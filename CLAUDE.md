@@ -87,17 +87,20 @@ dependency.
   contrast is what makes the amber read as light rather than as orange-on-grey — don't
   "fix" a surface token back to neutral white-alpha, and don't introduce a second accent
   colour, which is the wrong answer to a palette that feels thin.
-- **The homepage body is ONE terminal window, not five panels.** `ScrollMorphStage` owns a
-  single persistent `TerminalPanel`-styled frame whose width and height interpolate with
-  scroll between each section's size, with the views crossfading inside it. It was built as
-  five crossfading windows first and that was wrong: if the page's premise is one thing
-  morphing, the window is a thing and it morphs too. The section eyebrow lives in that
-  window's title bar — that's the one honest job for a number that isn't a sequence.
-- **The homepage body's descending count (8 → 4 → 3 → 1) is the morph mechanism, not
-  decoration** — each numeral is one DOM element handed between two sections via Motion's
-  `layoutId` (`MorphToken`, `src/components/homepage/morph-count.tsx`). Changing a section's
-  copy so its number no longer matches what the next section shows breaks the one thing the
-  sequence is built around. Both sides of a handoff must stay in sync.
+- **The homepage body is ONE stage, not six sections** (rebrand branch,
+  `TASK-illuminated-homepage-chapters.md`). `HomeStage` (`src/components/chapter/home-stage.tsx`)
+  pins one plate (`PlateFrame`: rules, corner latches, crest rack, foot gear train) for the
+  whole body; the six chapters are layers in it, each assembled and taken apart in place by
+  an assembly step `--a` computed in CSS from its own segment of `--stage-progress`
+  (`.stage-layer`, `[data-part]`, globals.css). The crest's moon carriage steps one station
+  per chapter, so the page's waxing moon (new at the Hero → full at Commission) happens on
+  screen. No per-frame JS beyond the one frame-loop subscription; React state changes only
+  at a segment boundary (`inert`, analytics). It replaced the terminal window and the
+  8 → 4 → 3 → 1 count (`ScrollMorphStage`/`MorphToken` are no longer on the homepage). Two
+  rules: **flow first** (server render, no JS, reduced motion and any screen where a chapter
+  can't fit all get the chapters stacked, each in its own static plate; the pin engages only
+  after the client measures that every chapter fits), and **base state is the assembled
+  state** (every moving part falls back to `--a: 4`).
 - **Every staged page shares the token *language*, never the *motif*.** An amber glyph at
   display size means "this is the object in flight" everywhere (`src/components/
   morph-tokens.ts`); what travels is chosen per page, because a motif copied across three
@@ -319,12 +322,12 @@ second package emerges.
                              ParticleObject, ParticleScroll, DecryptReveal (installed, none
                              currently on a live page) — built
   src/components/animate-ui/ StarsBackground via shadcn CLI — built
-  src/components/homepage/  homepage-only section composites (hero, about-teaser, services-focus,
-                             how-we-work, selected-work, pricing-table) — built.
-                             The five between Hero and the CTA are layers of one
-                             ScrollMorphStage (see morph-count.tsx for the 8→4→3→1 motif they
-                             hand between them); Hero keeps its own pin, and the page closes
-                             on the shared PageCta
+  src/components/homepage/  homepage-only chapter contents (hero, manifesto, the-work,
+                             what-i-make, process, engagements, commission) — built.
+                             The six after Hero are layers of one HomeStage
+  src/components/chapter/   the homepage stage: home-stage, plate-frame (rules, latches,
+                             foot gear train), phase-dial, chapter-heading (eyebrow,
+                             versal heading, link) — built
   src/components/work/      /work morph layers (work-index, work-case) — built
   src/components/insights/  /analytics-plan/live panels (insight-panel, insight-views) — server
                              components over src/lib/umami-insights.ts + insight-readings.ts — built

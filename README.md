@@ -18,8 +18,10 @@ interactions, design tokens, reference links). Process/working rules: [`CLAUDE.m
   wired into a live page — their native effect needs the experimental `html-in-canvas` API)
 - Scroll journey: Lenis for eased native scroll, `ScrollStage` to pin one section for a
   taller scroll range, and `ScrollMorphStage` to pin *several* in one shared frame so a
-  single element can physically travel between them (the homepage body's 8 → 4 → 3 → 1
-  count) — see `docs/tasks/TASK-homepage-morph-redesign.md`
+  single element can physically travel between them (used on `/work` and `/about`) — see
+  `docs/tasks/TASK-homepage-morph-redesign.md`. The homepage body is one `HomeStage`: a
+  pinned plate whose six chapters assemble and come apart in place
+  (`docs/tasks/TASK-illuminated-homepage-chapters.md`)
 - [animate-ui](https://animate-ui.com) `StarsBackground` (also via shadcn CLI) for the star
   field
 - [Motion](https://motion.dev) (`motion/react`) for scroll-reveal and hover animations
@@ -94,8 +96,8 @@ sandbox for design work in progress before it reaches a live page. See
 
 Complete for the design-handoff scope: `/`, `/work`, `/about`, and `/contact` are implemented,
 responsive, statically generated, and included in the sitemap. The homepage includes the nav,
-hero, about teaser, services, process, selected work, pricing, the shared closing CTA band, and
-footer inside the scroll-reactive ASCII/particle system. Work presents 25 case studies, including Desmolde, Mario Carvalho, MOS Rio 2027, Lunares, Transit Pulse, Plexus,
+the hero, then one pinned stage with six chapters (Manifesto, The Work, What I make, Process,
+Engagements, Commission), and the footer. Work presents 25 case studies, including Desmolde, Mario Carvalho, MOS Rio 2027, Lunares, Transit Pulse, Plexus,
 Reelcast, Insta2Figma, Network Monitor, Benibot and Video Converter alongside Markado,
 Bee Dash, Sua Mesa Fit, Prumo, ART'hur, Flora, Trísion, Oishi, F&A Móveis, UniMeet,
 Outubro Idiomas, Renewable Pulse, Dove Lesson Studio and Apuração 2026. Each uses

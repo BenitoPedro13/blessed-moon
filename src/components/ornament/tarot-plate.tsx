@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { PlateVideo } from "./plate-video";
+
 const CORNERS = [
   [16, 16, 1, 1],
   [284, 16, -1, 1],
@@ -79,8 +81,9 @@ export function TarotPlate({
   title: string;
   material?: string;
   footer?: string;
-  /** Cover for the arch window; `position` is its focal point (object-position). */
-  image?: { src: string; position?: string; sizes?: string };
+  /** Cover for the arch window; `position` is its focal point (object-position);
+   * `video`, a short loop of the live site played over it while on screen. */
+  image?: { src: string; position?: string; sizes?: string; video?: string };
   /** The window's shape, so a spread never repeats one card four times. */
   shape?: TarotWindow;
   /** The card's wash, a colour from the project's own world (defaults to the site's royal). */
@@ -98,6 +101,7 @@ export function TarotPlate({
       {image && (
         <div aria-hidden="true" className="absolute" style={{ left: "13.33%", top: "13.91%", width: "73.34%", height: "58.7%", maskImage: mask, WebkitMaskImage: mask, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}>
           <Image src={image.src} alt="" fill sizes={image.sizes ?? "260px"} className="tarot-art object-cover" style={{ objectPosition: image.position ?? "50% 50%" }} />
+          {image.video && <PlateVideo src={image.video} className="tarot-art absolute inset-0 size-full object-cover" style={{ objectPosition: image.position ?? "50% 50%" }} />}
           {/* the foot of the window dissolves into the card, like ink into paper */}
           <div className="absolute inset-x-0 bottom-0 h-1/3" style={{ background: `linear-gradient(to bottom, transparent, color-mix(in oklch, ${wash} 30%, var(--background)) 92%)` }} />
         </div>

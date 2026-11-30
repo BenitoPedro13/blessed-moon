@@ -13,7 +13,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 import Image from "next/image";
 
-import { Cartouche, DecoDivider, FrontispieceFrame, MoonPhase, PhaseRing, Sparkle, Sunburst, TarotPlate } from "@/components/ornament";
+import { PlateFrame } from "@/components/chapter/plate-frame";
+import { ArchPanel, Cartouche, DecoDivider, FrontispieceFrame, MoonPhase, PhaseRing, PhaseRule, Sparkle, Sunburst, TarotPlate, Versal } from "@/components/ornament";
 
 /**
  * The "Illuminated" style tile (TASK-rebrand-illuminated.md, Phase 0), now
@@ -256,6 +257,36 @@ export function IlluminatedStyleTile() {
         <p className={`${commissioner.className} text-[12.5px]`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
           The frame is CSS rules plus fixed-size SVG ornaments, so it never stretches. The ring turns with a stage&rsquo;s scroll progress.
           The medallion is AI-generated (Magnific, Nano Banana 2.1, 30 Nov 2026) and awaiting Benito&rsquo;s approval.
+        </p>
+      </div>
+
+      {/* The homepage stage's parts (TASK-illuminated-homepage-chapters.md) */}
+      <div className="space-y-6">
+        <Label>Stage · plate frame, rack, versal, spread</Label>
+        <div className="relative h-[300px] overflow-hidden" style={{ color: INK.gold }}>
+          <PlateFrame station={3} className="inset-x-4 top-8 bottom-6" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <h3 className={`${cormorant.className} text-5xl font-light`} style={{ color: INK.moonlit }}>
+              <Versal letter="W" className="text-[1.32em] leading-none" />
+              orlds, not templates.
+            </h3>
+          </div>
+        </div>
+        <PhaseRule current={4} className="w-80" />
+        <div className="flex flex-wrap items-end gap-6">
+          <TarotPlate numeral="I" title="Round" material="arch" shape="round" glyph="crescent" tint="#5a3d8f" className="w-40" />
+          <TarotPlate numeral="II" title="Pointed" material="arch" shape="pointed" glyph="tear" tint="#8f2a22" className="w-40" />
+          <TarotPlate numeral="III" title="Ogee" material="arch" shape="ogee" glyph="drips" tint="#167a74" className="w-40" />
+          <TarotPlate numeral="IV" title="Porthole" material="window" shape="porthole" glyph="leaf" tint="#2f5e3c" className="w-40" />
+          <ArchPanel className="w-48" emblem={<Sunburst rays={17} className="w-[80%]" />}>
+            <p className={`${cormorant.className} text-xl italic`} style={{ color: INK.moonlit }}>Arch panel</p>
+          </ArchPanel>
+        </div>
+        <p className={`${commissioner.className} text-[12.5px] leading-relaxed`} style={{ color: INK.moonlit, fontVariationSettings: '"FLAR" 70' }}>
+          On the homepage these are one machine: the frame&rsquo;s rules run out from the crest rack and the foot gear train,
+          the corner scrolls turn and lock, and the rack&rsquo;s carriage steps one station per chapter (HomeStage, CSS off
+          --stage-progress). Static here, since nothing drives them. Cards on the homepage also play a short loop of the live
+          site (PlateVideo) while on stage.
         </p>
       </div>
 
