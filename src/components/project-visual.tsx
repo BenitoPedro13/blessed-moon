@@ -94,6 +94,20 @@ const LESSON_OUTPUTS = [
   ["accounts", false],
 ] as const;
 
+const DATE_PHASES = [
+  ["before", "invite · programme · walk the building"],
+  ["on 05.12", "what is happening now"],
+  ["after", "invite closes · follow the movement"],
+] as const;
+
+const CARE_RULES = [
+  ["crisis line on every page", true],
+  ["pause, remembered", true],
+  ["testimonials", false],
+  ["promised results", false],
+  ["prices", false],
+] as const;
+
 const COVERAGE_TIERS = [
   ["ônibus · brt · live", true],
   ["gtfs routes · scheduled", true],
@@ -798,6 +812,87 @@ export function ProjectVisual({ title, variant }: ProjectVisualProps) {
               ))}
             </ol>
             <p className="mt-4 text-[8px] text-primary">{t("configuration per server / member")}</p>
+          </div>
+        </div>
+      )}
+      {variant === "wall" && (
+        <div className="grid h-[250px] grid-cols-[0.85fr_1.15fr] gap-3 pt-3 sm:h-[282px]">
+          <div className="border border-border/60 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("wall / one stroke at a time")}</p>
+            <p className="mt-3 font-sans text-lg font-semibold tracking-[-0.03em] text-foreground">{t("painted, not animated")}</p>
+            <p className="mt-1 text-[7px] text-muted-foreground">{t("text first · paint around it")}</p>
+            <div className="mt-5 border-t border-border/60 pt-3">
+              <p className="text-[7px] text-muted-foreground uppercase">{t("the room")}</p>
+              <p className="mt-1 text-[9px] text-primary">{t("qr → phones → names on the wall")}</p>
+            </div>
+            <div className="mt-4 flex items-center gap-1.5 text-[7px] text-muted-foreground">
+              <span className="text-primary">●</span>{t("nothing promised before it's confirmed")}</div>
+          </div>
+          <div className="border border-primary/40 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("piece / paint layers")}</p>
+            <ol className="mt-3 space-y-1.5">
+              {["sketch", "fill", "3d", "outline", "shine", "drips"].map((layer) => (
+                <li key={layer} className="flex items-center justify-between border-b border-border/50 pb-1 text-[7px] text-muted-foreground">
+                  <span>{t(layer)}</span>
+                  <span className="text-primary">{t("[x]")}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-4 bg-primary py-2 text-center text-[7px] text-primary-foreground uppercase">{t("skeleton → stroke → canvas 2d")}</div>
+          </div>
+        </div>
+      )}
+      {variant === "curtain" && (
+        <div className="grid h-[250px] grid-cols-[0.85fr_1.15fr] gap-3 pt-3 sm:h-[282px]">
+          <div className="border border-border/60 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("ground / three materials")}</p>
+            <ol className="mt-3 space-y-1.5 text-[7px] text-muted-foreground">
+              {["paper that tears", "paint that pours", "a curtain the hand pushes"].map((item) => (
+                <li key={item} className="border-b border-border/50 pb-1">{t(item)}</li>
+              ))}
+            </ol>
+            <div className="mt-5 border-t border-border/60 pt-3">
+              <p className="text-[7px] text-muted-foreground uppercase">{t("main goal")}</p>
+              <p className="mt-1 text-[9px] text-primary">{t("printed qr → /convite → rsvp")}</p>
+            </div>
+          </div>
+          <div className="border border-primary/40 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("temporada 1 / date phases")}</p>
+            <div className="mt-3 space-y-1.5">
+              {DATE_PHASES.map(([phase, detail]) => (
+                <div key={phase} className="flex items-center justify-between gap-2 border-b border-border/50 pb-1 text-[7px] text-muted-foreground">
+                  <span className="text-primary">{t(phase)}</span>
+                  <span className="text-right">{t(detail)}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 bg-primary py-2 text-center text-[7px] text-primary-foreground uppercase">{t("six levels · lift to the 4th")}</div>
+          </div>
+        </div>
+      )}
+      {variant === "forest" && (
+        <div className="grid h-[250px] grid-cols-[0.85fr_1.15fr] gap-3 pt-3 sm:h-[282px]">
+          <div className="border border-border/60 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("mata / one illustrator")}</p>
+            <ol className="mt-3 space-y-1.5 text-[7px] text-muted-foreground">
+              {["watercolour, one brush", "no right angle, no cut end", "no texture inside type", "two pigments at most"].map((item) => (
+                <li key={item} className="border-b border-border/50 pb-1">{t(item)}</li>
+              ))}
+            </ol>
+            <div className="mt-4 flex items-center gap-1.5 text-[7px] text-muted-foreground">
+              <span className="text-primary">●</span>{t("the forest is a condition, not an image")}</div>
+          </div>
+          <div className="border border-primary/40 p-3">
+            <p className="text-[8px] text-primary uppercase">{t("care / hard rules")}</p>
+            <div className="mt-3 space-y-1.5">
+              {CARE_RULES.map(([label, allowed]) => (
+                <div key={label} className="flex items-center justify-between border-b border-border/50 pb-1 text-[7px] text-muted-foreground">
+                  <span>{t(label)}</span>
+                  <span className={allowed ? "text-primary" : "text-muted-foreground"}>{t(allowed ? "[x]" : "[ ]")}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 bg-primary py-2 text-center text-[7px] text-primary-foreground uppercase">{t("cvv 188 · always in reach")}</div>
           </div>
         </div>
       )}

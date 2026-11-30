@@ -20,7 +20,10 @@ export type ProjectVisualVariant =
   | "streaming"
   | "network"
   | "design-automation"
-  | "bot";
+  | "bot"
+  | "wall"
+  | "curtain"
+  | "forest";
 
 type ProjectStep = {
   phase: string;
@@ -84,6 +87,187 @@ export type StudioProject = {
 };
 
 export const STUDIO_PROJECTS: readonly StudioProject[] = [
+  {
+    slug: "desmolde",
+    title: "Desmolde",
+    tagline: "An independent fashion movement's site and event platform, on a ground of paper, paint and stage curtain",
+    index: "25",
+    year: "2026",
+    role: "Art direction, motion and full-stack development",
+    timeline: "November 2026 — live, event on 5 December 2026",
+    team: "Solo delivery; brand and content from the Desmolde collective",
+    description:
+      "The site of Desmolde, an independent fashion movement in Rio de Janeiro, and of its first event, Temporada 1: manifesto, values, the people of the scene, the programme, an invitation that confirms attendance, a venue map and a walkable pixel-art version of the building.",
+    problem:
+      "The movement's identity lived in its posts: xerox paper, red, torn edges, brush lettering. The site had to carry that rawness and do one job above all, get people to confirm attendance, since the QR code on the printed invitation opens the site's invitation directly. On the night it also had to guide visitors through a six-level building whose lift only reaches the fourth floor.",
+    approach:
+      "A WebGL ground written for this project: a sheet of paper that tears between sections, red paint that pours over a black cover and writes DES.MOLDE before draining away, and a stage curtain that the visitor's hand pushes like cloth. The invitation page rebuilds the physical piece, a kraft card hanging from a cord that the visitor tears open, and the RSVP goes through a server action with explicit consent. The venue became a walkable map in Canvas 2D with a customisable avatar, drawn from the organiser's annotated floor plans, while a plain list stays the complete accessible version.",
+    outcome:
+      "Live at desmolde.com.br ahead of Temporada 1 on 5 December 2026: the manifesto and values, the scene's interviews and videos, the programme, RSVP, a map that switches to what is happening now on the day, and the building to walk through before arriving.",
+    category: "sites",
+    tags: ["Fashion", "Event Platform", "Motion Design"],
+    stack: ["Next.js", "TypeScript", "React", "WebGL / OGL", "Canvas 2D", "Radix UI", "AWS S3 + CloudFront", "Terraform"],
+    visual: "curtain",
+    cover: {
+      src: "/projects/desmolde/opening.png",
+      alt: "Desmolde home: DES.MOLDE in red brush lettering on a sheet of creased xerox paper",
+      width: 1440,
+      height: 900,
+    },
+    screenshots: [
+      { src: "/projects/desmolde/opening.png", alt: "The opening: DES.MOLDE in red brush lettering on creased paper, with the site's navigation and music and pause controls", width: 1440, height: 900 },
+      { src: "/projects/desmolde/manifesto.png", alt: "The manifesto in white condensed capitals over a red curtain: não esperamos reconhecimento, criamos, construímos", width: 1440, height: 900 },
+      { src: "/projects/desmolde/tear.png", alt: "A torn paper edge opening onto the red ground, under the line 'a moda independente deve criar o próprio palco'", width: 1440, height: 900 },
+      { src: "/projects/desmolde/values.png", alt: "The movement's values as a numbered index on paper: irmandade, coragem, trabalho árduo", width: 1440, height: 900 },
+      { src: "/projects/desmolde/temporada.png", alt: "Temporada 1 on a red curtain: date 05.12.2026, Rua da Alfândega, 50, Centro, 17h, and a 'Confirmar presença' button", width: 1440, height: 900 },
+      { src: "/projects/desmolde/convite.png", alt: "The invitation page: a kraft card hanging from a red cord over the curtain, above the e-mail and WhatsApp fields", width: 1440, height: 900 },
+      { src: "/projects/desmolde/jogo.png", alt: "The walkable building: the avatar editor beside the pixel-art ground floor, with the DES.MOLDE floor lettering, lift and stairs", width: 1440, height: 900 },
+      { src: "/projects/desmolde/mapa.png", alt: "The map page as a plain list of floors and spaces, each marked 'a confirmar' until the programme is final", width: 1440, height: 900 },
+    ],
+    process: [
+      { phase: "01", title: "Read the movement first", body: "The brand book, the identity deck, the Instagram design file and the live grid were read before any design; every fact on the site traces back to them or to the organisers." },
+      { phase: "02", title: "Choose the ground", body: "Two engines were defined to the same depth; a new one made of paper, tear and paint was chosen over porting an earlier fabric engine, because paper and red are what the posts are made of." },
+      { phase: "03", title: "One goal per page", body: "The home is the movement's walk; the invitation confirms attendance; Temporada 1 carries the programme; the map and the building serve the day itself." },
+      { phase: "04", title: "The building, from the organiser's plans", body: "Floors, stairs, lift and spaces were redrawn over several rounds of the organiser's annotated plans and venue photos, until the game matched the real building." },
+    ],
+    architecture: [
+      { layer: "Ground", label: "WebGL with OGL", detail: "Paper, tear, poured paint and a cloth field for the curtain, behind every page, with a visible pause control." },
+      { layer: "Web", label: "Next.js and React", detail: "Typed content files for the manifesto, people, programme and venue; date phases switch the pages before, during and after the event." },
+      { layer: "Game", label: "TypeScript and Canvas 2D", detail: "A walkable pixel-art building with an avatar editor, floors, portals and what happens in each space; no new client dependency." },
+      { layer: "Media", label: "S3 behind CloudFront", detail: "Videos and images in a private bucket served through a CDN, provisioned with Terraform." },
+    ],
+    features: [
+      { title: "An invitation you tear open", body: "The page is the printed invitation rebuilt: the card hangs from a cord, a finger hint shows the tear, and the form underneath confirms attendance." },
+      { title: "The building before the day", body: "Visitors build an avatar and walk the floors to see where the runway, talks, exhibition and rooftop are before they arrive." },
+      { title: "A map that knows the date", body: "Before the event the map lists the spaces; on 5 December it shows what is happening now in each one." },
+    ],
+    challenges: [
+      { title: "A curtain that never folds over itself", body: "The hand pushes a grid of damped springs; bounding both the displacement and its slope between nodes keeps the cloth from folding over, at any frame rate." },
+      { title: "An opening that can't flash a half-loaded page", body: "A script in the document head raises the black cover before the first paint, under the same conditions as the animation, so the paint always pours over a finished page." },
+      { title: "A game that must not be the only way", body: "The walkable building is an extra: the list on the map page holds every floor and space and stays the complete, accessible version." },
+    ],
+    links: [{ label: "Visit website", href: "https://www.desmolde.com.br" }],
+  },
+  {
+    slug: "mario-carvalho",
+    title: "Mario Carvalho",
+    tagline: "A psychologist's site that stays calm: a drawn Atlantic forest around words that are hard to say",
+    index: "26",
+    year: "2026",
+    role: "Art direction, design system and front-end development",
+    timeline: "November 2026 — in review with the client",
+    team: "Solo delivery",
+    description:
+      "The site of Mario Carvalho, psychologist and psychoanalyst, covering his clinical practice, supervision, teaching and projects, with his brand deck reinterpreted as a drawn Atlantic forest behind pages that have to be clear within a minute.",
+    problem:
+      "His brand deck asks for depth without turning vulnerability into spectacle, and for a visitor to understand who Mario is and which service to look for in under a minute. Some visitors arrive at a hard moment. Brazil's psychology council also limits what the site may say: no testimonials, no promised results, no prices.",
+    approach:
+      "Several directions were built as working labs, a breathing veil, water and stone, threads, lithographs and drops, and each was judged against the deck and the client's reactions. The one carried forward is the Mata: the forest as a condition rather than an image, drawn as if by one watercolour illustrator, with no right angles and no texture inside type, and its colours measured against the brand palette. Under it sits a design system of tokens, Literata and Inter, and scoped colour surfaces, with every text and ground pair checked for contrast. A crisis line, CVV 188, sits in the header of every page.",
+    outcome:
+      "A home page and four service pages (Clínica, Supervisão, Formação, Projetos) in review with Mario on an open, unindexed link. Not launched yet: his registration number and some texts are still to be confirmed with him.",
+    category: "sites",
+    tags: ["Health", "Illustration", "Design System"],
+    stack: ["Next.js", "TypeScript", "React", "WebGL / OGL", "SVG", "Tailwind CSS v4", "shadcn/ui", "Vitest", "Playwright"],
+    visual: "forest",
+    cover: {
+      src: "/projects/mario-carvalho/home.png",
+      alt: "Mario Carvalho home: 'Conversas para sustentar o viver' beside a drawn forest with a stream running between purple stones",
+      width: 1440,
+      height: 900,
+    },
+    screenshots: [
+      { src: "/projects/mario-carvalho/home.png", alt: "The home: the slogan beside the drawn forest, with the four services and their plants along the bottom", width: 1440, height: 900 },
+      { src: "/projects/mario-carvalho/promise.png", alt: "'Não desviar do que precisa ser dito' beside the stream and stones, drawn in watercolour", width: 1440, height: 900 },
+      { src: "/projects/mario-carvalho/manifesto.png", alt: "The manifesto on a deep purple ground: escuta, coragem, direção, and 'Quatro formas de sustentar o viver'", width: 1440, height: 900 },
+      { src: "/projects/mario-carvalho/clinica.png", alt: "The Clínica panel over the forest, with the other services as tabs and a visible pause control", width: 1440, height: 900 },
+      { src: "/projects/mario-carvalho/projetos.png", alt: "Projects and teaching listed on paper, above 'Como Mario pode me ajudar?' and a drawn plant", width: 1440, height: 900 },
+      { src: "/projects/mario-carvalho/temas.png", alt: "An index of the themes he works with, beside the Clínica description", width: 1440, height: 900 },
+    ],
+    process: [
+      { phase: "01", title: "Read the deck, set the hard rules", body: "The brand deck was read slide by slide, and the council's publicity rules were confirmed with Mario before any design: no testimonials, no promised results, no prices." },
+      { phase: "02", title: "Build directions, not mood boards", body: "Each candidate direction was a working lab on the real type and palette, so it could be judged in a browser rather than imagined." },
+      { phase: "03", title: "Listen to the reactions", body: "Mario's reactions changed the direction more than once; each was recorded as a signal and answered with new studies rather than taken as a brief." },
+      { phase: "04", title: "Draw the forest by one hand", body: "The Mata was redefined around one illustrator's habits after realistic textures read as low-effort, and drawn in SVG to those rules." },
+    ],
+    architecture: [
+      { layer: "Scene", label: "Forest in WebGL with OGL", detail: "A framework-free engine drives the drawn forest; it pauses from a visible control and gives a still composition under reduced motion." },
+      { layer: "Drawing", label: "SVG watercolour plates", detail: "Plants and stones placed by hand beside the text, never inside type." },
+      { layer: "System", label: "Tokens on Tailwind v4 and shadcn/ui", detail: "Scoped colour surfaces, fluid type roles and motion tokens, shown on a design-system page." },
+      { layer: "Checks", label: "Vitest and Playwright", detail: "Unit tests over the tokens and their contrast, and end-to-end runs against a production build." },
+    ],
+    features: [
+      { title: "A crisis line on every page", body: "CVV 188 sits in the header of every page as a phone link, never behind the scene or a menu." },
+      { title: "Calm by rule", body: "The forest's motion can be paused and the choice is remembered; visitors who ask for less motion get still drawings instead." },
+      { title: "Value through restraint", body: "No prices, no testimonials and no promises: the site signals care through craft, as the council's rules and Mario both require." },
+    ],
+    challenges: [
+      { title: "A scene that read as a cave", body: "An earlier water-and-stone scene felt, in Mario's words, like Plato's cave; the palette, type and texts stayed, and the scene was redrawn." },
+      { title: "Drawn, not rendered", body: "Moss and photographs inside letters looked computer-generated; the fix was a set of rules for one illustrator's hand, applied to every drawing." },
+      { title: "A brand colour that can't be text", body: "The brand's mustard measures 2.34:1 on light grounds, so it is used for drawings and accents only, never for text there." },
+    ],
+    links: [{ label: "Open the review link", href: "https://mario-carvalho.vercel.app/lab/site?gota=mata" }],
+  },
+  {
+    slug: "mos-rio-2027",
+    title: "MOS Rio 2027",
+    tagline: "A festival site proposal where the page is a plaster wall, painted live in spray as you scroll",
+    index: "24",
+    year: "2026",
+    role: "Art direction, definition and front-end development",
+    timeline: "November 2026 — proposal presented, decision pending",
+    team: "Solo design and development; proposed with Raios Create, intro artworks by Raios",
+    description:
+      "A one-page pitch of the proposed site for a Rio de Janeiro edition of Meeting of Styles, the international graffiti festival. The whole page is one plaster wall, and each section is painted live in a different graffiti hand as it scrolls into view.",
+    problem:
+      "The Rio edition was still being organised: dates, territory, artists and sponsors were open. The proposal had to make sponsors, artists and residents feel what the site would be, without promising anything that wasn't confirmed, and it had to hold up when presented live in a meeting.",
+    approach:
+      "A wall engine in Canvas 2D with hand-built letter skeletons paints every piece stroke by stroke, from sketch to fill, outline, shine and drips, when its section enters the screen. The text is set first and the paint never sits under it. Visitors can spray any free part of the wall. For the meeting there is a presenter mode, a link per guest that paints the guest's name, a 13-second intro of Raios's artworks, and a collective wall: a QR code opens a page on people's phones, and the names they write are painted on the big screen seconds later.",
+    outcome:
+      "Presented; the decision is pending. Alongside the pitch, the definition of the production site is complete: brand book, wall engine specification, content in Portuguese and English, architecture and implementation plan.",
+    category: "sites",
+    tags: ["Festival", "Generative Art", "Pitch"],
+    stack: ["Next.js", "TypeScript", "React", "Canvas 2D", "AWS Lambda", "API Gateway", "DynamoDB"],
+    visual: "wall",
+    cover: {
+      src: "/projects/mos-rio-2027/wall.png",
+      alt: "MOS Rio 2027 pitch: a RIO graffiti piece in orange, pink and turquoise, sprayed on a plaster wall beside the title",
+      width: 1440,
+      height: 900,
+    },
+    screenshots: [
+      { src: "/projects/mos-rio-2027/wall.png", alt: "The first screen: a RIO piece painted live on plaster beside 'Meeting of Styles Rio 2027. Um muro, muitas mãos.'", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/intro.png", alt: "The intro: one of Raios's artworks being sprayed full screen, with sound and skip controls", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/idea.png", alt: "'O site é um muro': a VOZ tag in black with an orange fill, and the rules of the wall beside it", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/structure.png", alt: "'Dez trechos, dez mãos': a grid of the ten sections, each previewed in its own graffiti hand", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/promises.png", alt: "'Nada prometido antes da hora': 2026 and 2027 tagged on the wall beside what the site says and never says", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/paint.png", alt: "'Pinte o muro': the visitor sprays the wall, with colour and pressure chosen in the brush panel", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/next-steps.png", alt: "'Do esboço ao muro pronto': the five steps to publication beside a yellow 27 throw-up on a black hill", width: 1440, height: 900 },
+      { src: "/projects/mos-rio-2027/closing.png", alt: "The closing: a RUA piece in blue and pink with the credits painted underneath as letreiros", width: 1440, height: 900 },
+    ],
+    process: [
+      { phase: "01", title: "Discovery from the festival's own history", body: "The Brazilian editions were traced through their published posts into a dated timeline and a list of facts, each with its source." },
+      { phase: "02", title: "A complete definition", body: "Brand book, visual identity, wall engine, UX and motion, content in two languages, architecture and a task-by-task plan, written before the build." },
+      { phase: "03", title: "The pitch runs the real engine", body: "Building the pitch on the specified engine found four defects in the spec, which were fixed there before any production code." },
+      { phase: "04", title: "Built for the room", body: "A presenter mode, a per-guest link, a collective wall for the audience's phones, and a written script for the meeting." },
+    ],
+    architecture: [
+      { layer: "Wall", label: "Canvas 2D engine", detail: "Letter skeletons, stroke order and paint layers; canvases live inside the sections, so the paint scrolls exactly with the page." },
+      { layer: "Intro", label: "Artworks sprayed full screen", detail: "Raios's pieces, pre-cropped and compressed by a script, then buffed in grey; skipped under reduced motion." },
+      { layer: "Crowd", label: "AWS HTTP API, Lambda, DynamoDB", detail: "Names from phones, one per phone every 15 seconds, expiring after a day; the screen polls only while the QR code is shown." },
+      { layer: "Web", label: "Next.js", detail: "A one-page presentation in Portuguese, with sound only after the visitor turns it on." },
+    ],
+    features: [
+      { title: "Painted, not animated", body: "Every letter comes out jet by jet in a graffiti writer's order, and the visitor can paint the wall too." },
+      { title: "A link per guest", body: "A guest's name, in the wall's own letters, is painted under the RIO piece and thanked at the close." },
+      { title: "The audience paints the wall", body: "Names written on phones in the room appear on the presenter's screen, painted one after another." },
+    ],
+    challenges: [
+      { title: "Letters that collided", body: "Spacing letters by their nominal width made the R's leg hit the I; spacing by the distance between skeletons fixed it across every word on the wall." },
+      { title: "Tags that ran off a phone", body: "Centred tags ran past narrow screens; a fit-and-shift rule now keeps every mark inside the stage." },
+      { title: "Readable on rough plaster", body: "The contrast floor was measured on the worst pixel of the plaster texture, not its average, so the text passes everywhere on the wall." },
+    ],
+    links: [{ label: "Open the proposal", href: "https://mos-rio-proposal.vercel.app" }],
+  },
   {
     slug: "lunares",
     title: "Lunares",

@@ -95,7 +95,7 @@ sandbox for design work in progress before it reaches a live page. See
 Complete for the design-handoff scope: `/`, `/work`, `/about`, and `/contact` are implemented,
 responsive, statically generated, and included in the sitemap. The homepage includes the nav,
 hero, about teaser, services, process, selected work, pricing, the shared closing CTA band, and
-footer inside the scroll-reactive ASCII/particle system. Work presents 22 case studies, including Lunares, Transit Pulse, Plexus,
+footer inside the scroll-reactive ASCII/particle system. Work presents 25 case studies, including Desmolde, Mario Carvalho, MOS Rio 2027, Lunares, Transit Pulse, Plexus,
 Reelcast, Insta2Figma, Network Monitor, Benibot and Video Converter alongside Markado,
 Bee Dash, Sua Mesa Fit, Prumo, ART'hur, Flora, Trísion, Oishi, F&A Móveis, UniMeet,
 Outubro Idiomas, Renewable Pulse, Dove Lesson Studio and Apuração 2026. Each uses

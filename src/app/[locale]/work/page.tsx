@@ -14,7 +14,7 @@ import { STUDIO_PROJECTS } from "@/lib/studio-data";
 const pageMetadata: Metadata = {
   title: "Work",
   description:
-    "Selected work from Blessed Moon Studio: web products, commerce, geospatial dashboards, photography portfolios, media-processing and streaming pipelines, network telemetry, design plugins and Discord automation.",
+    "Selected work from Blessed Moon Studio: web products, commerce, geospatial dashboards, photography portfolios, festival and event sites, media-processing and streaming pipelines, network telemetry, design plugins and Discord automation.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
